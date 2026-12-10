@@ -2,7 +2,7 @@
 
 Prototype de traitement traçable de **sinistres automobiles fictifs**, profil exclusif `HACKATHON_AXA`. Formulaire et devis deviennent des preuves ; le contrat est vérifié ; un arbitre isolé propose une décision ou une revue ; un projet de lettre PDF est généré.
 
-**Branche : `BRANCH_CELLUNOVA`** dans le [fork Cherifmd](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_CELLUNOVA). Le lien distant sera vérifié après autorisation de publication. Aucun push central, PR centrale ni fusion dans main. L'e-mail AXA du 9 décembre prime sur COLLABORATION.md. Livraison préparée avant le **11 décembre 2026 à 00 h, Africa/Casablanca**, interprétation conservatrice de « December 11th at midnight ».
+**Branche publiée et vérifiée : `BRANCH_CELLUNOVA`** dans le [fork Cherifmd](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_CELLUNOVA). Aucun push central, PR centrale ni fusion dans main. L'e-mail AXA du 9 décembre prime sur COLLABORATION.md. Livraison préparée avant le **11 décembre 2026 à 00 h, Africa/Casablanca**, interprétation conservatrice de « December 11th at midnight ».
 
 ## Lancer la démonstration
 
@@ -29,6 +29,14 @@ docker compose exec -T api python -m app.evaluate --output /results
 ```
 
 `./results` est monté dans `/results`. Seul le banc de test/évaluation lit les corrigés ; ni API, ni extracteur, ni arbitre n'y accède.
+
+Sur Linux, le dossier monté conserve les permissions du compte hôte. Exécuter l'évaluation avec son UID/GID pour écrire les résultats sans changer leur propriétaire ni les permissions du dépôt :
+
+```bash
+docker compose exec -T --user "$(id -u):$(id -g)" api python -m app.evaluate --output /results
+```
+
+La CI utilise cette variante ; le serveur API conserve son utilisateur non privilégié.
 
 ```powershell
 Set-Location frontend

@@ -24,7 +24,7 @@
 - [ ] Répétition orale chronométrée par l'équipe.
 - [ ] Version organisateurs avec noms/e-mails et canal privé confirmés ; générateur prêt dans `scripts/build_private_report.py`.
 - [x] Autorisation explicite de publication reçue de Cherif.
-- [ ] Commit et push sur la branche du fork ; SHA distant à vérifier ensuite.
+- [x] Commit et push sur la branche du fork ; SHA local et distant comparés et identiques.
 - [x] Poids YOLO pilote reçus, SHA-256 et sept classes contrôlés ; inférence réelle et preuve EvidenceStore vérifiées sur pixels synthétiques.
 - [ ] Test photo indépendant YOLO ; les artefacts livrés ne contiennent que train/val et ne démontrent pas la séparation par véhicule.
 - [ ] Comparaison photo YOLO/Gemini/combinaison sur les mêmes images autorisées.

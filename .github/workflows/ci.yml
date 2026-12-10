@@ -36,10 +36,10 @@ jobs:
         run: |
           docker compose config --quiet
           docker compose up --build --wait --wait-timeout 180
-          curl --fail http://localhost:8000/health
-          curl --fail http://localhost:3000
+          curl --fail --silent --show-error http://localhost:8000/health
+          curl --fail --silent --show-error --output /dev/null http://localhost:3000
           docker compose exec -T api python -m pytest -q
-          docker compose exec -T api python -m app.evaluate --output /results
+          docker compose exec -T --user "$(id -u):$(id -g)" api python -m app.evaluate --output /results
       - name: Browser journeys
         working-directory: frontend
         run: |

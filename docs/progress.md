@@ -115,7 +115,11 @@ Profil unique : `HACKATHON_AXA`. Aucun déploiement Azure autorisé.
 - Cherif a explicitement autorisé le commit et le push dans la conversation. Cible unique : fork Cherifmd, branche `BRANCH_CELLUNOVA`.
 - Contrôles prépublication : origine fetch/push exacte, branche exacte, index explicite, audit des secrets et `git diff --cached --check` réussis. Attributs binaires Git définis pour préserver les octets du PDF et des captures.
 - Identité publique des nouveaux commits : compte GitHub Cherifmd avec adresse GitHub noreply ; configuration globale personnelle inchangée.
-- Publication et comparaison des SHA à effectuer ; aucun déploiement Azure.
+- Premier commit publié : `5998a907fc5607ae3d01db889861c9ca6570ee0d`. `git push -u origin BRANCH_CELLUNOVA` réussi ; `git rev-parse HEAD` et `git ls-remote origin refs/heads/BRANCH_CELLUNOVA` identiques. Aucun déploiement Azure.
+- Branche distante ouverte par le connecteur GitHub : 134 fichiers, livrables requis présents, aucun `.env`, fichier `models/`, `.runtime/` ou `results/private/`. Empreintes Git du PDF et du notebook distants identiques aux fichiers locaux.
+- CI GitHub lancée sur le commit de code ; tests/évaluation Python et build frontend réussis, contrôles Docker et navigateur en cours au premier contrôle. Les résultats finaux seront ajoutés après vérification.
+- Première CI : tests Python, build et santé des services réussis, puis échec de l'évaluation Docker sur `PermissionError: /results/metrics.json`. Le bind mount Linux appartenait au runner, pas à l'utilisateur non privilégié du conteneur.
+- Correction ciblée : seule l'évaluation CI utilise `--user "$(id -u):$(id -g)"` ; le serveur garde son compte non privilégié et les permissions/propriétaires hôte ne sont pas modifiés. Variante Linux documentée dans README. Nouvelle CI à vérifier.
 
 ## Écarts restant à valider
 
