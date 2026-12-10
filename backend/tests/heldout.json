@@ -1,0 +1,6 @@
+[
+  {"name":"deductible_floor","type":"collision","amount":"200.00","deductible":"300.00","date":"2026-10-12","expected":"covered","net":0},
+  {"name":"expired_policy","type":"collision","amount":"1250.50","deductible":"250.25","date":"2027-01-03","expected":"undetermined","net":null},
+  {"name":"mechanical_relevant_estimate","type":"mechanical_failure","amount":"950.00","deductible":"0","date":"2026-10-12","expected":"not_covered","net":null},
+  {"name":"decimal_arithmetic","type":"collision","amount":"1250.50","deductible":"250.25","date":"2026-10-12","expected":"covered","net":1000.25}
+]

@@ -1,0 +1,163 @@
+{
+  "status": "measured",
+  "generated_at": "2026-12-10T21:59:24.710735+00:00",
+  "mode": "local",
+  "profile": "HACKATHON_AXA",
+  "public": {
+    "n": 4,
+    "decision_accuracy": 1.0,
+    "routing_accuracy": 1.0,
+    "abstention_rate": 0.5,
+    "valid_citations": 20,
+    "citation_validity_rate": 1.0,
+    "rule_relevance_checks_passed": true,
+    "semantic_relevance_human_audit": null,
+    "latency_mean_ms": 2994.98725,
+    "latency_p95_ms": 4083.5793999999996,
+    "cases": [
+      {
+        "claim_id": "CLM-SYN-001",
+        "decision": "covered",
+        "route": "automatic",
+        "decision_correct": true,
+        "route_correct": true,
+        "required_clauses_present": true,
+        "risk": "low",
+        "risk_correct": true,
+        "eligible_amount_eur": 1550.0,
+        "duration_ms": 4187.164,
+        "errors": []
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "decision": "undetermined",
+        "route": "human_review",
+        "decision_correct": true,
+        "route_correct": true,
+        "required_clauses_present": true,
+        "risk": "unknown",
+        "risk_correct": true,
+        "eligible_amount_eur": null,
+        "duration_ms": 3490.11,
+        "errors": []
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "decision_correct": true,
+        "route_correct": true,
+        "required_clauses_present": true,
+        "risk": "high",
+        "risk_correct": true,
+        "eligible_amount_eur": null,
+        "duration_ms": 3496.6,
+        "errors": []
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "decision": "not_covered",
+        "route": "automatic",
+        "decision_correct": true,
+        "route_correct": true,
+        "required_clauses_present": true,
+        "risk": "low",
+        "risk_correct": true,
+        "eligible_amount_eur": null,
+        "duration_ms": 806.075,
+        "errors": []
+      }
+    ]
+  },
+  "heldout": {
+    "n": 4,
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "name": "deductible_floor",
+        "decision": "covered",
+        "route": "automatic",
+        "net": 0.0,
+        "correct": true,
+        "duration_ms": 741.099
+      },
+      {
+        "name": "expired_policy",
+        "decision": "undetermined",
+        "route": "human_review",
+        "net": null,
+        "correct": true,
+        "duration_ms": 831.859
+      },
+      {
+        "name": "mechanical_relevant_estimate",
+        "decision": "not_covered",
+        "route": "automatic",
+        "net": null,
+        "correct": true,
+        "duration_ms": 791.793
+      },
+      {
+        "name": "decimal_arithmetic",
+        "decision": "covered",
+        "route": "automatic",
+        "net": 1000.25,
+        "correct": true,
+        "duration_ms": 798.594
+      }
+    ],
+    "protocol": "Synthetic authored before rules; first evaluated after public regression; no prompt tuning. Tiny convenience split, no population inference."
+  },
+  "sample_claim": {
+    "decision": "undetermined",
+    "route": "human_review",
+    "limitation": "Effective dates absent from embedded policy; human review rather than assumed coverage."
+  },
+  "extraction": {
+    "estimate_amount_exact_match_public": 1.0,
+    "denominator": 3,
+    "fields": "TTC amount from three references to the same synthetic estimate; no independent document benchmark"
+  },
+  "agents": {
+    "calls": {
+      "form": 4,
+      "vision": 3,
+      "documents": 3
+    },
+    "calls_with_errors": {}
+  },
+  "fraud": {
+    "score_is_risk_not_label": true,
+    "ground_truth_fraud_labels": false,
+    "precision": null,
+    "recall": null,
+    "pr_auc": null,
+    "unknown_scores_excluded_from_mean": true,
+    "mean_available_score": 0.21666666666666667,
+    "aggregation": "maximum, correlated contradictions never added"
+  },
+  "tokens": 0,
+  "estimated_api_cost_eur": 0,
+  "local_cpu_cost_eur": null,
+  "cost_note": "Local mode has no provider calls; host electricity/time not estimated. Hybrid price unavailable until verified tariff and billing tier.",
+  "photo_benchmark": {
+    "n": 0,
+    "yolo": null,
+    "gemini": null,
+    "combined": null,
+    "status": "not_measured_colab_required"
+  },
+  "limitations": [
+    "Public cases are regression cases, not generalization evidence.",
+    "Held-out split has four constructed cases, not 200 independent cases.",
+    "Vision quality is heuristic; no damage manufactured.",
+    "OCR/audio/E5 adapters optional and not benchmarked unless separately reported."
+  ],
+  "runtime": {
+    "python": "3.13.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "inference_concurrency": 2,
+    "timing": "single run per case; wall clock includes process startup"
+  },
+  "provider_successful_observations": 0
+}

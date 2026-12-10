@@ -1,0 +1,125 @@
+# Journal VeriClaim — CELLUNOVA
+
+Profil unique : `HACKATHON_AXA`. Aucun déploiement Azure autorisé.
+
+## Étape 1 — validée le 10 décembre 2026
+
+- Cahier des charges `../VERICLAIM_CODEX.md` lu intégralement.
+- Clone neuf dans ce sous-dossier ; aucun travail existant remplacé.
+- `git --version` : 2.46.2 ; `git remote -v` : fork Cherifmd uniquement.
+- `git fetch origin`, inspection des branches, `git check-ref-format --branch BRANCH_CELLUNOVA`, création depuis `origin/main` ; branche vérifiée `BRANCH_CELLUNOVA`.
+- Nom officiel fourni par Cherif : CELLUNOVA. Suivi de main retiré pour éviter un push accidentel.
+- Docker Desktop 4.60.0 / Engine 29.2.0 et Compose 5.0.2 disponibles. Accès Docker et réseau Git exigent une exécution autorisée hors bac à sable.
+- Python 3.13.1, Node 22.13.1, npm 10.9.2. Aucun AGENTS.md trouvé dans le dépôt ni les répertoires parents applicables.
+
+## Étape 2 — références préparées
+
+- Lecture intégrale README, BRIEF, ARCHITECTURE, DATASETS, EVALUATION, EVALUATOR_GUIDE, RESULTS_EXPECTATIONS, SUBMISSION, COLLABORATION, fiche Word et données / schéma.
+- Les deux formats de police et les contradictions du devis réutilisé sont identifiés.
+- COLLABORATION décrit le dépôt central : remplacé pour cette livraison par le workflow du cahier des charges. Aucun push central.
+- Corrigés réservés aux tests. Prochaine action : tests de référence, jeu tenu à l'écart, notebook YOLO et conversion vérifiée.
+
+## Étapes 3–6 — composants locaux
+
+- `ml/train_yolo.ipynb` autonome généré depuis `ml/build_notebook.py` ; convertisseur embarqué, aucune sortie de cellule, graine 42, GPU gratuit, vérifications licences/groupes, 20 superpositions, smoke training, checkpoints privés et test isolé.
+- `python -m pytest -q backend/tests/test_yolo_converter.py backend/tests/test_ingestion_agents.py` : 6 tests réussis. Images factices uniquement ; aucune mesure VehiDE.
+- Tests de référence écrits et exécutés avant moteur : 6 échecs attendus (module pipeline encore absent). Jeu supplémentaire réservé dans `backend/tests/heldout.json`, aucun prompt ajusté sur ce jeu.
+- Environnement virtuel créé ; dépendances principales épinglées installées. `.env` créé seulement s'il était absent. `git check-ignore .env` affiche `.env`, `git ls-files -- .env` vide.
+- Ingestion avec limites, signatures, SHA-256, contrôle des chemins et SVG sans textes/instructions ; extraction TXT/PDF déterministe, contrôle de qualité, adaptateurs OCR/audio/YOLO optionnels.
+- Windows ne fournit pas Cairo à Python : rendu SVG indisponible sur cet hôte, signal explicite ; Docker installera Cairo. Aucune observation de dommage inventée.
+- Lecture du SHA central et du fork : même `0209b9e4236378977a51bbbd55dc120bc129a570` ; kit à jour au contrôle.
+
+## Étapes 8–9 — intégration en cours
+
+- RAG BM25 avec examen des cinq clauses ; adaptateur E5 local / fusion RRF préparé.
+- Comparaisons partagées date/montant/véhicule/zone. Agrégation par maximum, disponibilité du risque explicite. Devis carrosserie de la panne mécanique signalé hors sujet.
+- Arbitre pur, validation de citations existantes et pertinentes, franchise Decimal. Les dates absentes de la police intégrée sample-claim restent inconnues : revue humaine assumée.
+- Prochaine validation : régression des quatre dossiers, API, lettres et interface.
+
+## Étapes 5–10 — première chaîne validée
+
+- 20 tests réussis sur Windows : cas officiels, ingestion, PDF réel généré, pièces dégradées, clé absente, une seule reprise fournisseur, fausse citation, clause hors sujet, doublon, date modifiée, API, permissions et correction humaine conservant l'initial.
+- Arbitre rejoué dans un processus distinct avec audit interdisant toute ouverture de fichier, accès réseau ou base : résultat identique.
+- Les agents de pièces ont un délai dur via processus terminable et concurrence 2. L'arbitre n'a que le snapshot.
+- `npm run build` : Next.js et TypeScript réussis.
+- Premier essai Gemini 2.5 Flash-Lite : HTTP 404. Liste de modèles consultée sans secret. Essai synthétique réel réussi avec `gemini-3.5-flash-lite` : 1 170 tokens, réponse structurée valide, 11 470 ms. Aucun benchmark photo ni prix de facturation déduit de ce contrôle.
+- Clé saisie privément par Cherif ; aucune valeur affichée. Identifiant modèle actualisé dans la configuration, clé conservée.
+- Docker Desktop relancé après arrêt de son moteur ; les services `api`, `web`, `db` ont atteint l'état healthy. PostgreSQL interne sans port publié ; web/API liés au loopback.
+
+## Étape 11 — mesures initiales Windows
+
+- `python -m app.evaluate --output results` : 4/4 décisions et routes publiques, 4/4 variantes tenues à l'écart ; pas de réglage sur ces variantes.
+- Latences et erreurs réelles dans `results/metrics.json`. Mesure Windows avec rendu SVG indisponible ; mesure Docker/Linux à produire séparément.
+- Extraction TTC 3/3 références au même devis ; ce n'est pas trois documents indépendants. Aucune vérité terrain de fraude avérée ; PR-AUC et faux positifs statistiques non calculables.
+
+## Étape 12 — contraintes officielles confirmées par Cherif
+
+- E-mail du 9 décembre 2026 à 12 h 28 fourni dans la conversation : fork par groupe, `BRANCH_<Squad Name>`, README, résultats synthétiques et PDF ; aucun accès Write central.
+- Formulation « December 11th at midnight » : préparation conservatrice avant le **11 décembre 2026 à 00 h, Africa/Casablanca** ; ne pas s'appuyer sur la confirmation antérieure mentionnant midi.
+- Cherif signale un entraînement Colab à l'époque 22/30. Ce statut est déclaré par l'utilisateur ; sorties non encore inspectées. Aucune revendication de modèle entraîné ou de métriques photo validées.
+- Prochaines actions : vérification Docker sans secrets/poids, tests navigateur, rapport PDF public expurgé, contrôle Git ; demander l'autorisation de publication seulement une fois ces livrables prêts.
+
+## Étape 11 — reproduction propre et mode hybride validés
+
+- Copie source créée par `scripts/prepare_clean_copy.py`, sans `.env`, poids ni caches. Projet Compose distinct `vericlaim-repro`, ports 13000/18000, volumes distincts conservés.
+- `docker compose ... config --quiet`, `up --build -d`, tests en conteneur et évaluation : réussis. Santé : `gemini_configured=false`, `yolo_configured=false`, `mode=local`.
+- Première suite propre : 25 tests réussis. Une extension ultérieure teste aussi les séparateurs monétaires ambigus et les contrats d'adaptateurs optionnels simulés.
+- Les tests navigateur Chromium ont passé les deux parcours sur la démo principale ; captures `results/ui-desktop.png`, `results/ui-mobile.png` inspectées. Une seconde exécution vise la copie propre après redémarrage API/web.
+- Mesure Docker initiale locale : moyenne 996,41 ms, p95 1 262,27 ms ; n=4, une exécution/cas. Mesure Windows séparée, sans rendu SVG. Les chiffres définitifs seront repris depuis la dernière copie vérifiée.
+- Évaluation hybride réelle : 4/4 décisions/routes publiques, 4/4 variantes locales ; 3 534 tokens, aucune erreur d'agent, moyenne publique 6 850,34 ms, p95 9 749,92 ms. Les variantes tenues à l'écart restent exécutées localement, comme indiqué dans le protocole.
+- Aucun benchmark photo dans ces appels (SVG du kit uniquement). Coût réel du compte non inféré. Appel minimal et hybride ne sont pas présentés comme des simulations.
+- Le test d'adaptateur audio avec WAV valide utilise une transcription **simulée** ; la détection YOLO dans le test d'adaptateur est **simulée** ; aucun modèle réel OCR/audio/YOLO n'est prétendu testé.
+- Audit de livraison initial : 108 fichiers candidats, aucun secret ni poids détecté, sorties notebook vides, aucune action Azure dans la CI. La clé privée est comparée en mémoire sans être affichée.
+
+## Étape 12 — livrables préparés
+
+- README de l'équipe rédigé ; README initial préservé dans `docs/README-kit-original.md`.
+- Documentation d'architecture, règles, coûts et licences ; démo de six minutes et rapport PDF public généré.
+- Rapport organisateurs privé en attente des noms/e-mails et du canal de remise. Répétition orale non déclarée réalisée. Publication GitHub non effectuée tant que Cherif ne l'a pas autorisée sur les livrables vérifiés.
+
+## Extension YOLO demandée par Cherif — pilote reçu
+
+- Poids locaux `models/yolo/VeriClaim_YOLO_pilot/best.pt` fournis et intégration explicitement autorisée par Cherif. Dossier entier immédiatement exclu de Git et Docker, aucun poids incorporé à une image.
+- SHA-256 `218380b2044327a780173c1848d862d0845f6af96b2e35f7bb687e35edd9887d`, vocabulaire de sept classes contrôlé à l'inférence réelle.
+- Manifeste : 1 098 train, 156 val, pas de test ni groupes véhicules. Métriques utilisateur 31,6 / 28 / 25,6 / 12,5 % ; meilleur CSV mAP50-95 à l'époque 27 : 30,985 / 28,366 / 25,636 / 12,494 %. Sources distinguées, métriques présentées comme validation.
+- `app.smoke_yolo` réellement exécuté sur pixels générés : deux détections, preuve `ev-yolo-smoke` valide ; premier appel 23 671 ms, chaud 206 ms sur Windows. Pas de performance photo déduite de ce contrôle.
+- Registre versionné, sélection `YOLO_MODEL_ID`, chemins et empreintes configurables ; vocabulaire contrôlé avant chargement. Les observations Gemini et YOLO restent séparées et sans influence financière, contractuelle ou de fraude.
+- Dépendances CPU optionnelles épinglées, montage en lecture seule `compose.models.yaml`. Les tests sans poids désactivent explicitement les modèles privés.
+- Première tentative parallèle d'installation dans le même environnement a échoué sur un verrou Windows ; reprise séquentielle avec versions CPU imposées réussie. Aucun secret impliqué.
+- Rebuild Docker requis après ajout de l'intégration ; le premier conteneur vision, construit avant l'ajout du smoke, ne contenait pas ce module. Reconstruction finale en cours avant annonce de validation Docker.
+
+## Validation finale du pilote
+
+- 33 tests réussis sur Windows et 33 dans l'image Docker avec dépendances vision. La copie propre sans secrets et sans poids passe aussi ses 33 tests.
+- Inférence Docker réelle : sept classes identiques au registre, deux boîtes sur pixels synthétiques ; premier appel 3 409 ms, chaud 103 ms. Ce contrôle d'intégration reste distinct du benchmark photo indépendant non disponible.
+- Le modèle est monté en lecture seule, son hash vérifié avant chaque utilisation et ses classes vérifiées au chargement ; dépendances vision transitives épinglées dans `backend/requirements-vision.lock`.
+- Les observations Gemini restent conservées si YOLO échoue, et YOLO est maintenu si Gemini échoue. Test de contrat d'indisponibilité Gemini ajouté ; sorties simulées identifiées dans le test, pas dans les métriques réelles.
+- Rapport public mis à jour sur cinq pages : chiffres utilisateur et CSV séparés, limites du manifeste train/val, première inférence réelle et procédure de remplacement v2.
+- Contrôle des liens de preuve complété : le gestionnaire ouvre la déclaration et la police sources, ou le contrat intégral, par une route distincte. La police intégrée sample-claim référence bien `claim.json#/policy`.
+
+## Livraison locale révisée — prête pour revue
+
+- Régression de 33 tests passée de nouveau dans Docker vision et dans la copie propre ; 10 tests API/référence ciblés après correction des liens vers les sources.
+- Évaluation réelle combinée : 4/4 décisions/routes publiques, 4/4 variantes ; les preuves du premier exemple contiennent à la fois `vision_observation` (Gemini) et `yolo_detection` (modèle privé vérifié).
+- Évaluation YOLO seul également conforme. `results/mode-comparison.json` distingue local sans modèle, Gemini seul, YOLO seul et combinaison ; même petit kit synthétique, pas de benchmark photo ni de gain de latence inféré d'exécutions isolées.
+- Dernier smoke Docker YOLO : 2 459 ms au premier chargement, 76 ms à chaud ; pixels générés uniquement, aucun label photo. L'ancien relevé Windows reste conservé séparément.
+- Quelques accents corrompus par un pipeline PowerShell ont été corrigés dans les libellés YOLO et le PDF ; génération UTF-8 et contrôle du texte extractible refaits. Rapport public de cinq pages.
+- Les poids, le manifeste brut d'entraînement et tous les fichiers `models/` sont ignorés ; aucune photo VehiDE publiée. Contrôle des secrets répété sans imprimer leurs valeurs.
+- Coordonnées organisateurs et autorisation de publication toujours attendues. Les livrables publics restent prêts indépendamment de la remise nominative privée et du test photo indépendant.
+
+- Derniers parcours navigateur de la démonstration combinée : **3/3 réussis**, dont tableau des mesures, accès aux sources et réception incomplète sur mobile. Captures inspectables dans `results/ui-*.png`. Aucun poids ni secret dans les captures.
+- Réglages de caractères corrigés sans changement des règles ; sept tests ciblés d'adaptateurs et de sélection des modèles réussis après cette correction. Rapport PDF : aucune page vide ni mot français corrompu détecté.
+
+## Étape 12 — publication autorisée
+
+- Cherif a explicitement autorisé le commit et le push dans la conversation. Cible unique : fork Cherifmd, branche `BRANCH_CELLUNOVA`.
+- Contrôles prépublication : origine fetch/push exacte, branche exacte, index explicite, audit des secrets et `git diff --cached --check` réussis. Attributs binaires Git définis pour préserver les octets du PDF et des captures.
+- Identité publique des nouveaux commits : compte GitHub Cherifmd avec adresse GitHub noreply ; configuration globale personnelle inchangée.
+- Publication et comparaison des SHA à effectuer ; aucun déploiement Azure.
+
+## Écarts restant à valider
+
+- Coordonnées des membres et canal privé organisateurs : formulaire `results/private/team.json` prêt, vide et exclu de Git.
+- Répétition orale chronométrée à faire par l'équipe.
+- Test photo indépendant, séparation par véhicule, droits/licence de redistribution des poids à confirmer avant partage ; validation et inférence pilote distinguées du test final.
+- Modèles réels OCR, audio et E5 non évalués ; adaptateurs et replis testés, limites documentées.

@@ -1,0 +1,16 @@
+{
+  "profile": "HACKATHON_AXA",
+  "version": "1.0.0",
+  "concurrency": 2,
+  "agent_timeout_seconds": 30,
+  "max_files": 12,
+  "max_file_bytes": 10485760,
+  "max_total_bytes": 31457280,
+  "max_pdf_pages": 20,
+  "max_image_pixels": 16000000,
+  "fraud_review_threshold": 0.6,
+  "amount_relative_tolerance": 0.2,
+  "signal_weights": {"date_mismatch": 0.65, "amount_mismatch": 0.65, "vehicle_mismatch": 0.65, "zone_mismatch": 0.65},
+  "signal_aggregation": "maximum: correlated contradictions never added",
+  "mandatory_identity_documents": []
+}

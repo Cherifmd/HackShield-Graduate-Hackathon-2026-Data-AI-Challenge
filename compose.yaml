@@ -1,0 +1,64 @@
+name: vericlaim-cellunova
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_DB: vericlaim
+      POSTGRES_USER: vericlaim
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - vericlaim_db:/var/lib/postgresql/data
+    networks: [private]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U vericlaim -d vericlaim]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 768m
+    cpus: 1
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_PROFILE: HACKATHON_AXA
+      APP_MODE: ${APP_MODE:-local}
+      DATABASE_URL: postgresql://vericlaim@db:5432/vericlaim
+      STORAGE_PATH: /storage
+      RESULTS_PATH: /results
+      OMP_NUM_THREADS: 2
+      MKL_NUM_THREADS: 2
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - vericlaim_raw:/storage
+      - ./results:/results
+    networks: [private, edge]
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 2g
+    cpus: 2
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      APP_ACCESS_TOKEN: ${APP_ACCESS_TOKEN:-}
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [edge]
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 768m
+    cpus: 2
+networks:
+  private:
+    internal: true
+  edge:
+volumes:
+  vericlaim_db:
+  vericlaim_raw:

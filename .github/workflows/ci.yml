@@ -1,0 +1,53 @@
+name: VeriClaim local verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcairo2
+          python -m pip install -r backend/requirements.lock
+      - name: Tests and evaluation
+        env:
+          PYTHONPATH: backend
+        run: |
+          python -m pytest -q
+          python -m app.evaluate --output results
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Clean configuration and Docker health
+        run: |
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 180
+          curl --fail http://localhost:8000/health
+          curl --fail http://localhost:3000
+          docker compose exec -T api python -m pytest -q
+          docker compose exec -T api python -m app.evaluate --output /results
+      - name: Browser journeys
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Collect logs on failure
+        if: failure()
+        run: docker compose logs --tail=80
+      - name: Stop CI containers and preserve volumes
+        if: always()
+        run: docker compose down

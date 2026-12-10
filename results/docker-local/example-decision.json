@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_available": true,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "confidence": 1.0,
+  "confidence_method": "minimum des transcriptions utilisées ; non calibré",
+  "citations": [
+    "ev-form-declaration",
+    "ev-policy-facts",
+    "ev-checks-common",
+    "ev-doc-1-p1-amount-0",
+    "ev-contract-c-01",
+    "ev-contract-c-05"
+  ],
+  "clauses": [
+    "C-01",
+    "C-05"
+  ],
+  "explanation": "Collision garantie, preuves documentaires cohérentes. Devis 1850.00 EUR − franchise 300 EUR = 1550.00 EUR.",
+  "needs_human_review": false,
+  "states": []
+}

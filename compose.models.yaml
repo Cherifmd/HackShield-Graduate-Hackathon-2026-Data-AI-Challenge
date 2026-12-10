@@ -1,0 +1,15 @@
+# Enable only after reviewing private weights, origin and SHA-256.
+services:
+  api:
+    build:
+      args:
+        INSTALL_VISION: "true"
+    volumes:
+      - type: bind
+        source: ${YOLO_HOST_DIR:-./models/yolo}
+        target: /models
+        read_only: true
+    environment:
+      YOLO_ENABLED: "true"
+      YOLO_WEIGHTS_PATH: ${YOLO_CONTAINER_WEIGHTS_PATH:-/models/VeriClaim_YOLO_pilot/best.pt}
+      YOLO_ORIGIN_APPROVED: "true"

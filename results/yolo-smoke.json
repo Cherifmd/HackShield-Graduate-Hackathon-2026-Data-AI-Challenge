@@ -1,0 +1,101 @@
+{
+  "status": "real_yolo_inference_succeeded",
+  "input": "generated_synthetic_pixels_not_photo_benchmark",
+  "model_id": "vehide-yolo11n-pilot-v1",
+  "sha256": "218380b2044327a780173c1848d862d0845f6af96b2e35f7bb687e35edd9887d",
+  "classes": [
+    "be_den",
+    "mat_bo_phan",
+    "mop_lom",
+    "rach",
+    "thung",
+    "tray_son",
+    "vo_kinh"
+  ],
+  "first_inference_ms": 2459.219,
+  "warm_inference_ms": 76.086,
+  "detections": [
+    {
+      "class_id": 4,
+      "class": "thung",
+      "confidence": 0.967021,
+      "xyxy": [
+        418.847,
+        297.803,
+        520.535,
+        400.746
+      ]
+    },
+    {
+      "class_id": 4,
+      "class": "thung",
+      "confidence": 0.966899,
+      "xyxy": [
+        118.333,
+        297.66,
+        221.519,
+        400.87
+      ]
+    }
+  ],
+  "evidence": {
+    "evidence_id": "ev-yolo-smoke",
+    "source_type": "image",
+    "source_ref": "smoke-yolo-synthetic.png#pixels",
+    "claim": "2 détection(s) YOLO exploratoire(s). Aucune conclusion de coût, de fraude ou de garantie ; une absence de détection ne prouve pas une absence de dommage.",
+    "confidence": 0.967021,
+    "attributes": {
+      "kind": "yolo_detection",
+      "detections": [
+        {
+          "class_id": 4,
+          "class": "thung",
+          "confidence": 0.967021,
+          "xyxy": [
+            418.847,
+            297.803,
+            520.535,
+            400.746
+          ]
+        },
+        {
+          "class_id": 4,
+          "class": "thung",
+          "confidence": 0.966899,
+          "xyxy": [
+            118.333,
+            297.66,
+            221.519,
+            400.87
+          ]
+        }
+      ],
+      "model_id": "vehide-yolo11n-pilot-v1",
+      "model_version": "218380b20443",
+      "weights_sha256": "218380b2044327a780173c1848d862d0845f6af96b2e35f7bb687e35edd9887d",
+      "classes": [
+        "be_den",
+        "mat_bo_phan",
+        "mop_lom",
+        "rach",
+        "thung",
+        "tray_son",
+        "vo_kinh"
+      ],
+      "confidence_threshold": 0.25,
+      "image_size": 640,
+      "original_dimensions": [
+        640,
+        480
+      ],
+      "duration_ms": 59.129,
+      "coordinate_system": "pixel xyxy in original image",
+      "independent_test_available": false,
+      "limitation": "Exploratory detections with modest validation performance; false positives and misses expected. No financial, fraud or coverage inference. Raw class labels retained without unverified translation.",
+      "no_detection_does_not_prove_absence": true,
+      "not_for_financial_or_fraud_or_coverage_decision": true
+    }
+  },
+  "errors": [],
+  "no_damage_ground_truth_available": true
+}

@@ -1,0 +1,46 @@
+{
+  "scope": "public synthetic kit; no independent photo benchmark; single run per case",
+  "modes": {
+    "local_without_private_weights": {
+      "public_n": 4,
+      "decision_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "mean_ms": 1435.2765,
+      "p95_ms": 1887.5183499999998,
+      "public_tokens": 0,
+      "provider_observations": 0,
+      "photo_test": false
+    },
+    "gemini_only": {
+      "public_n": 4,
+      "decision_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "mean_ms": 6850.34325,
+      "p95_ms": 9749.91705,
+      "public_tokens": 3534,
+      "provider_observations": null,
+      "photo_test": false
+    },
+    "gemini_plus_yolo": {
+      "public_n": 4,
+      "decision_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "mean_ms": 4528.301,
+      "p95_ms": 6212.82915,
+      "public_tokens": 3549,
+      "provider_observations": 3,
+      "photo_test": false
+    },
+    "yolo_only": {
+      "public_n": 4,
+      "decision_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "mean_ms": 2994.98725,
+      "p95_ms": 4083.5793999999996,
+      "public_tokens": 0,
+      "provider_observations": 0,
+      "photo_test": false
+    }
+  },
+  "latency_comparison_limit": "Separate single runs with variable provider latency and machine load; no speed improvement can be inferred from these timings."
+}

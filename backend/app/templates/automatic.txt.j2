@@ -1,0 +1,8 @@
+PROJET — DONNÉES FICTIVES — AUCUN ENVOI
+VeriClaim / CELLUNOVA — {{ decision.claim_id }}
+Décision proposée : {{ decision.decision }}.
+{{ decision.explanation }}
+{% if decision.eligible_amount_eur is not none %}Montant éligible : {{ amount }} EUR.{% endif %}
+Clauses : {{ decision.clauses | join(', ') }}.
+Preuves : {{ decision.citations | join(', ') }}.
+Ce projet est destiné à la démonstration et doit être validé par un gestionnaire.

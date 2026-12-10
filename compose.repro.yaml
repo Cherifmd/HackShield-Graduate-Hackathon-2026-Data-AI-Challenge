@@ -1,0 +1,14 @@
+# For a clean, separate local reproduction without disturbing the primary demo.
+services:
+  api:
+    ports: !override ["127.0.0.1:18000:8000"]
+    environment:
+      APP_MODE: local
+      GEMINI_API_KEY: ""
+      GROQ_API_KEY: ""
+      YOLO_WEIGHTS_PATH: ""
+      APP_ACCESS_TOKEN: ""
+  web:
+    ports: !override ["127.0.0.1:13000:3000"]
+    environment:
+      APP_ACCESS_TOKEN: ""

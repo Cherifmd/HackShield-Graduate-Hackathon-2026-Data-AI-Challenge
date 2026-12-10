@@ -1,0 +1,24 @@
+{
+  "status": "real_request_succeeded",
+  "model": "gemini-3.5-flash-lite",
+  "duration_ms": 11470.372,
+  "usage": {
+    "promptTokenCount": 1117,
+    "candidatesTokenCount": 53,
+    "totalTokenCount": 1170,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 53
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 1064
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "schema_valid": true,
+  "input": "generated_synthetic_drawing",
+  "not_photo_benchmark": true
+}

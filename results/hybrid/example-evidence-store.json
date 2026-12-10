@@ -1,0 +1,222 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-declaration",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident",
+      "claim": "Déclaration du sinistre et montant annoncés.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "declaration",
+        "incident_date": "2026-11-17",
+        "event_type": "collision",
+        "description": "Lateral impact while parking.",
+        "amount_eur": "1850",
+        "vehicle": null,
+        "zone": null
+      }
+    },
+    {
+      "evidence_id": "ev-policy-facts",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-001",
+      "claim": "Police souscrite : garanties, dates et franchise de la source.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "policy",
+        "policy_id": "POL-SYN-AUTO-001",
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "deductible_eur": "300",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "product": "auto-premium"
+      }
+    },
+    {
+      "evidence_id": "ev-image-0",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg",
+      "claim": "Qualité technique de la pièce ; aucun dommage déduit sans modèle.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "image_quality",
+        "quality": {
+          "brightness": 215.47,
+          "edge_std": 32.38,
+          "low_quality": false,
+          "heuristic": true
+        },
+        "sha256": "03aa8c99f0cdc1b504bebef5ece87b74e827a89b36994b53ad68b03324c00b06",
+        "damage_assessed": false,
+        "category": "vehicle_image"
+      }
+    },
+    {
+      "evidence_id": "ev-vision-0",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg#pixels",
+      "claim": "Schema illustrant un vehicule avec une zone marquee en rouge sur une portiere.",
+      "confidence": 0.5,
+      "attributes": {
+        "kind": "vision_observation",
+        "category": "vehicle",
+        "damage_visible": true,
+        "usage": {
+          "promptTokenCount": 1128,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 1186,
+          "promptTokensDetails": [
+            {
+              "modality": "IMAGE",
+              "tokenCount": 1075
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 53
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "model": "gemini-3.5-flash-lite",
+        "unverified_model_observation": true
+      }
+    },
+    {
+      "evidence_id": "ev-doc-1-p1-amount-0",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#page=1&Montant-total-TTC",
+      "claim": "Le devis indique 1850.00 EUR TTC.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "estimate",
+        "amount_eur": "1850.00",
+        "currency": "EUR",
+        "original_format": "txt",
+        "page": 1,
+        "excerpt": "Montant total TTC: 1850 EUR",
+        "document_sha256": "490d89f63885bc4236071b5000667a1e3bbd11e0a3cb1e3133f9274ba3d898db",
+        "reference": "DEV-001",
+        "vehicle": "modele fictif VC-01",
+        "zone": "aile avant gauche et portiere avant gauche",
+        "estimate_date": "2026-11-18",
+        "extraction_ambiguous": false
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-01",
+      "claim": "Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "clause",
+        "clause_id": "C-01",
+        "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "contract_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "retrieval_rank": 1,
+        "rrf_score": 0.01639344262295082,
+        "examined": true
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-02",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-02",
+      "claim": "Mechanical failure: Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "clause",
+        "clause_id": "C-02",
+        "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "contract_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "retrieval_rank": 2,
+        "rrf_score": 0.016129032258064516,
+        "examined": true
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-03",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-03",
+      "claim": "Evidence requirement: The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "clause",
+        "clause_id": "C-03",
+        "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "contract_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "retrieval_rank": 3,
+        "rrf_score": 0.015873015873015872,
+        "examined": true
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-04",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-04",
+      "claim": "Fraud review: Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "clause",
+        "clause_id": "C-04",
+        "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "contract_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "retrieval_rank": 4,
+        "rrf_score": 0.015625,
+        "examined": true
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "auto-policy-synthetic.md#C-05",
+      "claim": "Deductible: When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "clause",
+        "clause_id": "C-05",
+        "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "contract_version": "b6cbb4cb10a143c7ccc60ef38c4979aba9ba069db5145b78f89c76cc9235aaed",
+        "retrieval_rank": 5,
+        "rrf_score": 0.015384615384615385,
+        "examined": true
+      }
+    },
+    {
+      "evidence_id": "ev-checks-common",
+      "source_type": "form",
+      "source_ref": "pipeline#consistency",
+      "claim": "Comparaisons déterministes des pièces liées et contrôle de suffisance.",
+      "confidence": 1.0,
+      "attributes": {
+        "kind": "checks",
+        "relevant_estimates": [
+          "ev-doc-1-p1-amount-0"
+        ],
+        "issues": [],
+        "material_contradictions": false,
+        "document_ambiguity": false,
+        "threshold": 0.6,
+        "risk_available": true
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": [],
+    "available": true,
+    "signal_evidence": {}
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  },
+  "version": "1.0.0",
+  "run_id": "2346bd30-7560-4ffd-9aab-7846c02a2818"
+}
