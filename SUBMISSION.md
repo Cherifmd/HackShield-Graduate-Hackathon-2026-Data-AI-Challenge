@@ -25,6 +25,7 @@
 - [ ] Version organisateurs avec noms/e-mails et canal privé confirmés ; générateur prêt dans `scripts/build_private_report.py`.
 - [x] Autorisation explicite de publication reçue de Cherif.
 - [x] Commit et push sur la branche du fork ; SHA local et distant comparés et identiques.
+- [x] [CI GitHub réussie](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48662668144) sur `1836cf9` : 33 tests Python sur runner, 33 dans Docker, évaluation 4/4 + 4/4, build frontend et 3 parcours navigateur.
 - [x] Poids YOLO pilote reçus, SHA-256 et sept classes contrôlés ; inférence réelle et preuve EvidenceStore vérifiées sur pixels synthétiques.
 - [ ] Test photo indépendant YOLO ; les artefacts livrés ne contiennent que train/val et ne démontrent pas la séparation par véhicule.
 - [ ] Comparaison photo YOLO/Gemini/combinaison sur les mêmes images autorisées.

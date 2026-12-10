@@ -122,6 +122,15 @@ Profil unique : `HACKATHON_AXA`. Aucun déploiement Azure autorisé.
 - Correction ciblée : seule l'évaluation CI utilise `--user "$(id -u):$(id -g)"` ; le serveur garde son compte non privilégié et les permissions/propriétaires hôte ne sont pas modifiés. Variante Linux documentée dans README. Nouvelle CI à vérifier.
 - Deuxième CI : l'évaluation Docker et les 33 tests en conteneur réussissent. L'installation navigateur échoue ensuite parce que `ubuntu-latest` est passé à Ubuntu 26.04, non pris en charge par Playwright 1.58.2. Runner épinglé à `ubuntu-24.04`, présent dans la matrice de dépendances de la version Playwright installée ; pas de modification de l'application ni des tests.
 
+## Livraison GitHub vérifiée — 10 décembre 2026
+
+- Commit de code/CI `1836cf9b9c6f50d02ab4a9606cdaca7f07703e0e` publié ; SHA local et distant identiques.
+- [CI complète réussie](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48662668144) : 33 tests Python sur runner, 33 en conteneur, évaluation publique 4/4 et variantes 4/4, build Next.js, santé Docker et **3 tests navigateur réussis**. Aucun secret ni poids privé dans le runner.
+- Le dernier commit de clôture ne modifie que README, SUBMISSION et ce journal ; `[skip ci]` évite de répéter les mêmes builds pour cette documentation. La CI référencée valide le code inchangé.
+- Code, notebook, métriques, captures et PDF présents dans le fork ; poids, `.env` et coordonnées privées exclus. Sources binaires PDF et captures préservées par `.gitattributes`.
+- La démonstration locale reste active sur http://localhost:3000 en mode hybride, avec Gemini et le pilote YOLO monté en lecture seule. La pile de reproduction séparée a été arrêtée en conservant ses volumes.
+- Préparation locale et GitHub terminée, sous réserve des écarts ci-dessous. Azure reste une séance séparée avec Cherif ; aucune ressource Azure créée, aucune PR centrale et aucune fusion dans main.
+
 ## Écarts restant à valider
 
 - Coordonnées des membres et canal privé organisateurs : formulaire `results/private/team.json` prêt, vide et exclu de Git.
