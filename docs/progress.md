@@ -120,6 +120,7 @@ Profil unique : `HACKATHON_AXA`. Aucun déploiement Azure autorisé.
 - CI GitHub lancée sur le commit de code ; tests/évaluation Python et build frontend réussis, contrôles Docker et navigateur en cours au premier contrôle. Les résultats finaux seront ajoutés après vérification.
 - Première CI : tests Python, build et santé des services réussis, puis échec de l'évaluation Docker sur `PermissionError: /results/metrics.json`. Le bind mount Linux appartenait au runner, pas à l'utilisateur non privilégié du conteneur.
 - Correction ciblée : seule l'évaluation CI utilise `--user "$(id -u):$(id -g)"` ; le serveur garde son compte non privilégié et les permissions/propriétaires hôte ne sont pas modifiés. Variante Linux documentée dans README. Nouvelle CI à vérifier.
+- Deuxième CI : l'évaluation Docker et les 33 tests en conteneur réussissent. L'installation navigateur échoue ensuite parce que `ubuntu-latest` est passé à Ubuntu 26.04, non pris en charge par Playwright 1.58.2. Runner épinglé à `ubuntu-24.04`, présent dans la matrice de dépendances de la version Playwright installée ; pas de modification de l'application ni des tests.
 
 ## Écarts restant à valider
 
