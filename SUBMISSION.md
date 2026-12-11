@@ -43,6 +43,7 @@ L'extension comprend des contrôles réels distincts d'OCR, d'audio et d'E5, sur
 - [x] E5 int8 ONNX réel + BM25/RRF, empreintes vérifiées et repli lexical conservant les cinq clauses.
 - [x] Dossier multimodal réel : trois pièces fictives, Whisper, OCR, YOLO actuel, Gemini, E5, calcul 1 550 EUR, approbation et PDF client (`results/complete-journey.json`).
 - [x] 48 tests Python sous Windows et Docker, copie propre sans secrets/modèles privés : 48 tests et évaluation 4/4 + 4/4 ; trois parcours navigateur de la configuration complète.
+- [x] [CI de l'extension réussie](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48701675011) sur le commit de code `20d153f` : 48 tests runner, 48 Docker, évaluation 4/4 + 4/4, build et trois parcours navigateur sans secrets externes.
 - [ ] Benchmark indépendant de voix, documents et photos réels autorisés.
 - [ ] Import de contrats arbitraires, SSO/organisations et durcissement Internet.
 

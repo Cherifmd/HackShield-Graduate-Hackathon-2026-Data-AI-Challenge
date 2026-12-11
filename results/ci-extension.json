@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "code_commit": "20d153f7124042172bd47f00aa80b419698dda0c",
+  "branch": "BRANCH_CELLUNOVA",
+  "run_id": 48701675011,
+  "url": "https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48701675011",
+  "conclusion": "success",
+  "completed_at": "2026-12-11T02:57:20Z",
+  "job_id": 149702544686,
+  "python_tests_runner": 48,
+  "python_tests_docker": 48,
+  "public_cases": {
+    "correct": 4,
+    "n": 4
+  },
+  "heldout_cases": {
+    "correct": 4,
+    "n": 4
+  },
+  "browser_journeys": 3,
+  "frontend_build": "passed",
+  "docker_health": "passed",
+  "external_secrets_used": false,
+  "optional_model_checks": "Performed separately locally; see audio-smoke.json, ocr-smoke.json, e5-smoke.json and complete-journey.json.",
+  "azure_deployed": false
+}

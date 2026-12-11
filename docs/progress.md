@@ -176,3 +176,10 @@ Profil unique : `HACKATHON_AXA`. Aucun déploiement Azure autorisé.
 - Rapport public régénéré : **6 pages non vides, textes extractibles**, avec limites des contrôles réels et du pilote YOLO. Soutenance orale et coordonnées privées de l'équipe restent à compléter par les membres.
 - Environ 4,5 Go restent sur C: après installation des modèles compacts et du service isolé ; aucune suppression des caches ou volumes de l'utilisateur. Aucun nouveau secret externe requis, aucune ressource Azure créée.
 - Publication de cette extension et vérification de sa CI : prochaine vérification, sans push vers le dépôt central.
+
+### Publication et CI de l'extension — vérifiées
+
+- Commit de code `20d153f7124042172bd47f00aa80b419698dda0c` poussé sur le fork, branche `BRANCH_CELLUNOVA`. SHA local et distant comparés et identiques. Arbre distant contrôlé : 176 fichiers, aucun `.env`, répertoire `.runtime` ou poids privés ; rapport public PDF présent.
+- [CI 48701675011](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48701675011) terminée avec succès sur ce SHA : **48 tests sur le runner et 48 dans Docker**, évaluation 4/4 + 4/4, build frontend, santé Docker et **3 parcours navigateur**. Résultats confirmés dans les logs du job 149702544686.
+- Les contrôles réels des modèles facultatifs ont été réalisés localement ; la CI propre ne télécharge aucun de ces poids et n'utilise aucun secret fournisseur.
+- Dernière modification après CI limitée à la documentation et au relevé de vérification. La démonstration locale reste active avec Gemini, le même pilote YOLO, Whisper, PaddleOCR privé et E5. Azure reste exclu.
