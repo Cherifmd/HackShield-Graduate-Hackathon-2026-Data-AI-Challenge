@@ -16,7 +16,7 @@
 ## Accès à la démonstration en ligne
 
 - **Application :** https://vericlaim-web-cellunova.onrender.com
-- **Compte gestionnaire :** les accès de démonstration peuvent être communiqués au jury par canal privé.
+- **Compte gestionnaire :** les accès de démonstration peuvent être communiqués au jury par canal privé ( cherif.mdn1@gmail.com).
 - **Compte client :** vous pouvez créer votre propre compte client depuis l'application.
 
 L'hébergement gratuit peut nécessiter un délai de réveil après une période d'inactivité. Utilisez uniquement des données fictives pour la démonstration.
