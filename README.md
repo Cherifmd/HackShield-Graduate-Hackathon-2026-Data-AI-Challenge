@@ -36,7 +36,7 @@ Ouvrir ce fichier localement pour se connecter, puis sélectionner un exemple et
 
 Web et API sont liés au loopback ; PostgreSQL reste interne. Pièces brutes et base utilisent des volumes distincts. `docker compose stop` préserve les volumes. Aucun workflow de déploiement Azure.
 
-Le [guide de déploiement Azure](docs/GUIDE_DEPLOIEMENT_AZURE_50_EUR.md) prépare une démonstration avec un budget total maximal de **50 EUR** et un arrêt au **30 décembre 2026**. Il décrit les opérations manuelles ; aucune ressource ni programmation d’arrêt n’a encore été créée.
+La préparation Azure est documentée dans un guide opérateur conservé localement hors du dépôt. Aucune ressource ni programmation d’arrêt n’a encore été créée.
 
 ## Tests et mesures
 
