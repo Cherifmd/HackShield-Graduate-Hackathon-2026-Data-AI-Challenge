@@ -19,7 +19,7 @@
 - [x] Pipeline réel sur quatre dossiers publics et sample-claim ; variantes séparées.
 - [x] Démarrage Docker et reproduction sans clé ni poids privés.
 - [x] Tests navigateur desktop/mobile et contrôle de la lettre PDF.
-- [x] [Rapport PDF public](docs/VeriClaim_CELLUNOVA_rapport_public.pdf) généré et contrôlé (5 pages, textes extractibles).
+- [x] [Rapport PDF public](docs/VeriClaim_CELLUNOVA_rapport_public.pdf) régénéré et contrôlé (6 pages, textes extractibles), avec extension du 11 décembre.
 - [x] [Script de démonstration de six minutes](docs/demo-6-minutes.md) préparé.
 - [ ] Répétition orale chronométrée par l'équipe.
 - [ ] Version organisateurs avec noms/e-mails et canal privé confirmés ; générateur prêt dans `scripts/build_private_report.py`.
@@ -30,7 +30,23 @@
 - [ ] Test photo indépendant YOLO ; les artefacts livrés ne contiennent que train/val et ne démontrent pas la séparation par véhicule.
 - [ ] Comparaison photo YOLO/Gemini/combinaison sur les mêmes images autorisées.
 
-Les adaptateurs OCR, audio et E5 ne sont pas présentés comme des modèles réels évalués. Les tests d'adaptateurs avec sorties simulées sont explicitement identifiés. Aucun score de fraude avérée ni performance photo n'est inventé. Azure exclu de cette livraison locale.
+L'extension comprend des contrôles réels distincts d'OCR, d'audio et d'E5, sur un très petit ensemble synthétique. Les tests d'adaptateurs avec sorties simulées restent explicitement identifiés ; ils ne remplacent pas ces contrôles réels. Aucun benchmark de terrain, score de fraude avérée ou performance photo n'est inventé. Azure exclu de cette livraison locale.
+
+## Extension locale du 11 décembre 2026
+
+- [x] Comptes client/gestionnaire, sessions serveur et accès par propriétaire.
+- [x] Polices indépendantes de l'événement déclaré, garanties protégées côté serveur.
+- [x] Compléments, révisions, validation du dernier run et PDF versionné, sans écraser l'initial.
+- [x] File persistante, déduplication, reprise bornée et progression réelle ; suivi opérationnel.
+- [x] Whisper Base local réel : transcription française horodatée, silence et copie bruitée contrôlés ; aucune notation acoustique de fraude.
+- [x] PaddleOCR mobile latin réel : devis PNG et PDF scanné, puis image blanche en revue humaine.
+- [x] E5 int8 ONNX réel + BM25/RRF, empreintes vérifiées et repli lexical conservant les cinq clauses.
+- [x] Dossier multimodal réel : trois pièces fictives, Whisper, OCR, YOLO actuel, Gemini, E5, calcul 1 550 EUR, approbation et PDF client (`results/complete-journey.json`).
+- [x] 48 tests Python sous Windows et Docker, copie propre sans secrets/modèles privés : 48 tests et évaluation 4/4 + 4/4 ; trois parcours navigateur de la configuration complète.
+- [ ] Benchmark indépendant de voix, documents et photos réels autorisés.
+- [ ] Import de contrats arbitraires, SSO/organisations et durcissement Internet.
+
+Le consentement distant n'est jamais hérité d'une révision antérieure. Les modèles privés et accès opérateur restent exclus de Git et du contexte Docker.
 
 ## Format de demonstration
 

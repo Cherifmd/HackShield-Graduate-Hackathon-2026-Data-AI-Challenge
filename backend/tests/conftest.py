@@ -20,3 +20,8 @@ def no_private_models_in_unit_tests(monkeypatch):
     # Unit/regression tests remain reproducible without private training artifacts.
     monkeypatch.setenv('YOLO_ENABLED','false')
     monkeypatch.setenv('YOLO_WEIGHTS_PATH','')
+    monkeypatch.setenv('AUDIO_MODE','disabled')
+    monkeypatch.setenv('PADDLE_OCR_ENABLED','false')
+    monkeypatch.delenv('E5_MODEL_PATH',raising=False)
+    from app import main,pipeline,workflow_service
+    for module in (main,pipeline,workflow_service):monkeypatch.setattr(module,'MODE','local')

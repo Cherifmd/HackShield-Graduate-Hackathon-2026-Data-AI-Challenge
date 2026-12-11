@@ -75,13 +75,13 @@ p('Sample-claim : la police intégrée ne donne aucune date de validité ; le mo
 p('Aucun label de fraude avérée : précision, rappel, PR-AUC et taux de faux positifs de fraude non calculables. La comparaison véhicule/zone exacte peut nécessiter une revue de synonymes ou de variantes. Les règles 0,65 / seuil 0,60 sont explicites et non calibrées.')
 story.append(PageBreak())
 p('03 / Modèles, données et limites','Heading1')
-table([['Composant','État réel','Conditions'],['TXT / PDF texte','Extraction locale vérifiée','Deux modalités opérationnelles : formulaire et document'],['Gemini Flash-Lite','Requête synthétique réelle réussie','gemini-3.5-flash-lite ; pas de performance photo déduite'],['YOLO11n / VehiDE','Entraînement Colab signalé en cours par Cherif','Poids, empreinte, test isolé et licences à inspecter'],['OCR / audio / E5','Adaptateurs facultatifs, non benchmarkés','Modèles locaux configurables ; aucune récupération automatique']], [4.2*cm,5.6*cm,6.6*cm])
+table([['Composant','État réel','Conditions'],['TXT / PDF texte','Extraction locale vérifiée','Formulaire et document opérationnels'],['Gemini Flash-Lite','Appels synthétiques réels réussis','gemini-3.5-flash-lite ; aucune performance photo déduite'],['YOLO11n / VehiDE','Pilote intégré, sept classes et SHA vérifiés','Validation modeste, aucun test photo indépendant fourni'],['OCR / audio / E5','Inférences locales réelles sur contrôles synthétiques','Paddle mobile latin, Whisper Base, E5 int8 ; aucun téléchargement au démarrage']], [4.2*cm,5.6*cm,6.6*cm])
 p('VehiDE est annoncé Apache 2.0 par le kit ; licence et droits de redistribution à confirmer dans le runtime Kaggle. Ultralytics propose AGPL-3.0 et licence entreprise selon les conditions d’usage. Aucun achat de licence, ni publication de photos ou de poids sans vérification. Sources : docs.ultralytics.com/models/yolo11 ; ultralytics.com/license ; page Kaggle VehiDE ; aistudio.google.com/docs/models et /pricing.')
 p('Le notebook fixe graine, versions, GPU, chemins, validation des groupes et des partitions ; affiche 20 superpositions ; prévoit une époque de contrôle puis 30 époques maximum ; conserve checkpoints privés, métriques de test, latence et empreinte des poids. La comparaison YOLO/Gemini/combinaison sur photos autorisées reste non mesurée sans les sorties vérifiées.')
 p('Coûts et reproductibilité','Heading2')
 p('Le mode local n’appelle aucun fournisseur : coût API nul ; CPU et électricité non mesurés. En hybride, les tokens sont consignés, le coût final du palier du compte reste inconnu. Les trois services Compose démarrent sans clé et les tests ne dépendent pas d’un fournisseur externe. Secrets exclus de Git, du contexte Docker et des journaux.')
 p('Exécution : docker compose up --build -d ; ouvrir http://localhost:3000. Vérification : docker compose exec -T api python -m pytest -q ; docker compose exec -T api python -m app.evaluate --output /results. Aucun workflow de déploiement.')
-p('Améliorations : test photo indépendant avec groupes véhicules vérifiés ; extraction de photos de devis/OCR mesurée ; normalisation sémantique des véhicules/zones ; authentification web et séparation multi-utilisateur avant toute ouverture publique ; calibration et évaluation sur une population pertinente.')
+p('Améliorations : test photo indépendant avec groupes véhicules vérifiés ; benchmark sur voix et documents réels autorisés ; normalisation sémantique des véhicules/zones ; SSO, organisations et durcissement Internet ; calibration et évaluation sur une population pertinente. Les comptes, sessions, droits par propriétaire et validations existent dans la démonstration locale.')
 p('Fin de périmètre : préparation locale et GitHub, écarts explicités. Azure sera traité séparément avec Cherif. Aucun envoi réel de courrier.','Caption')
 
 
@@ -99,6 +99,34 @@ if smoke_path.is_file():
 p('L’EvidenceStore enregistre identifiant et version du modèle, SHA-256, classes, seuil, dimensions originales, boîtes xyxy en pixels et scores. Gemini et YOLO produisent des preuves distinctes ; un échec d’un fournisseur ne supprime pas les observations indépendantes de l’autre.')
 p('Pour le modèle v2 : ajouter un modèle dans config/vision-models.json, conserver v1, sélectionner YOLO_MODEL_ID et fournir un nouveau chemin privé et son empreinte. Le vocabulaire est contrôlé avant chargement. Les snapshots passés conservent leur modèle et empreinte ; les règles contractuelles ne changent pas.')
 p('SHA-256 pilote : 218380b2044327a780173c1848d862d0845f6af96b2e35f7bb687e35edd9887d','Caption')
+
+story.append(PageBreak())
+p('05 / Du client au PDF validé','Heading1')
+p('Extension locale du 11 décembre 2026','Heading2')
+p('Un compte client sélectionne une police fictive du registre, indépendante de sa déclaration. Le gestionnaire demande un complément ; le client ajoute les pièces ; une nouvelle révision préserve les informations initiales. Après analyse, le gestionnaire approuve une proposition déterminée. Le PDF est lié au run et à cette validation immuable. Une proposition indéterminée ne peut pas être approuvée ; aucune lettre réelle n’est envoyée.')
+p('Sessions serveur, cookie HttpOnly SameSite Strict, mots de passe scrypt, vérification du propriétaire et contrôle d’origine. Les accès opérateur sont dans un fichier privé. Toute révision nécessite un nouveau consentement pour une transmission distante ; les pièces ajoutées à un exemple du kit n’héritent pas de son autorisation. Les données de tiers ne sont pas envoyées sans droits.')
+p('File persistante à un worker, pièces en deux processus au maximum, déduplication des soumissions et reprise bornée après redémarrage. La progression présente les événements observés ; le suivi opérationnel distingue file, exécution, échecs, tentatives, latences et tokens. Coût facturé non supposé.')
+p('Contrôles de modèles réels','Heading2')
+audio_path=ROOT/'results/audio-smoke.json'
+ocr_path=ROOT/'results/ocr-smoke.json'
+e5_path=ROOT/'results/e5-smoke.json'
+rows=[['Contrôle','Observation','Limite']]
+if audio_path.is_file():
+    audio=json.loads(audio_path.read_text(encoding='utf-8'))
+    rows.append(['Whisper Base CPU int8',f"WER clair {audio['samples'][0]['wer']:.3f}, bruité {audio['samples'][1]['wer']:.3f} ; silence sans transcription",'Une phrase et une voix synthétique Hortense, aucune généralisation'])
+if ocr_path.is_file():
+    ocr=json.loads(ocr_path.read_text(encoding='utf-8'))
+    rows.append(['PaddleOCR mobile latin','Devis PNG et PDF image : 1 850 EUR extraits ; image blanche en revue humaine','Un devis généré, pas un benchmark documentaire indépendant'])
+if e5_path.is_file():
+    e5=json.loads(e5_path.read_text(encoding='utf-8'))
+    rows.append(['E5 int8 + BM25 / RRF',f"Accord top-1 {e5['top1_agreement']:.0%} sur {len(e5['queries'])} requêtes synthétiques ; 384 dimensions",'Pertinence assignée par les auteurs, cinq clauses toujours examinées'])
+table(rows,[4.2*cm,6.1*cm,6.1*cm])
+complete_path=ROOT/'results/complete-journey.json'
+if complete_path.is_file():
+    complete=json.loads(complete_path.read_text(encoding='utf-8'))
+    p(f"Dossier multimodal réel : {complete['piece_count']} pièces fictives, audio horodaté, devis photographié via OCR, YOLO et {complete['gemini_successful_observations']} observation(s) Gemini, contrat E5/BM25, calcul 1 550 EUR, validation et PDF client. Contrôle unique en {complete['seconds']:.1f} s ; ce n’est pas une mesure représentative de latence. Relevé : results/complete-journey.json.")
+p('Paddle est un service interne séparé pour isoler ses contraintes NumPy. Les poids restent montés en lecture seule et leurs empreintes sont vérifiées. L’audio est plafonné à 180 secondes ; ses faits explicites restent des hypothèses à confirmer et ne remplacent pas un devis. Une différence audio/formulaire demande une revue humaine sans score acoustique de fraude.')
+p('Une seule famille contractuelle HACKATHON_AXA est supportée. L’import arbitraire de contrats, les contradictions narratives générales, la performance de terrain, le SSO et le déploiement ne sont pas revendiqués. Le modèle YOLO reste le pilote v1 jusqu’à annonce d’une nouvelle version par Cherif.','Caption')
 
 
 def footer(canvas,doc):

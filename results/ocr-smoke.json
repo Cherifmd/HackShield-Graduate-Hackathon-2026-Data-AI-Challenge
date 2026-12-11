@@ -1,0 +1,433 @@
+{
+  "status": "actual_private_paddle_service_verified",
+  "fixtures": "One generated estimate rendered as PNG and image-only PDF, plus blank degraded image; not a real document benchmark.",
+  "samples": [
+    {
+      "fixture": "photo-devis.png",
+      "claim_id": "CLM-OCR-7487e4f2ab",
+      "seconds": 21.846,
+      "decision": {
+        "route": "automatic",
+        "states": [],
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "CLM-OCR-7487e4f2ab",
+        "decision": "covered",
+        "citations": [
+          "ev-form-declaration",
+          "ev-policy-facts",
+          "ev-checks-common",
+          "ev-doc-0-p1-amount-0",
+          "ev-contract-c-01",
+          "ev-contract-c-05"
+        ],
+        "confidence": 0.9780933260917664,
+        "fraud_risk": "low",
+        "explanation": "Collision garantie, preuves documentaires cohérentes. Devis 1850.00 EUR − franchise 300 EUR = 1550.00 EUR.",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "fraud_available": true,
+        "confidence_method": "minimum des transcriptions utilisées ; non calibré",
+        "needs_human_review": false,
+        "eligible_amount_eur": 1550.0
+      },
+      "estimates": [
+        {
+          "claim": "Le devis indique 1850.00 EUR TTC.",
+          "attributes": {
+            "kind": "estimate",
+            "page": 1,
+            "zone": "Carrosserie",
+            "excerpt": "Montant total TTC: 1 850 EUR",
+            "vehicle": "TEST-001",
+            "currency": "EUR",
+            "ocr_lines": [
+              {
+                "text": "DEVIS FICTIF - REPARATION",
+                "polygon": [
+                  [
+                    118,
+                    128
+                  ],
+                  [
+                    677,
+                    128
+                  ],
+                  [
+                    677,
+                    169
+                  ],
+                  [
+                    118,
+                    169
+                  ]
+                ],
+                "confidence": 0.997959315776825
+              },
+              {
+                "text": "Reference : EST-DEMO-001",
+                "polygon": [
+                  [
+                    118,
+                    255
+                  ],
+                  [
+                    528,
+                    255
+                  ],
+                  [
+                    528,
+                    289
+                  ],
+                  [
+                    118,
+                    289
+                  ]
+                ],
+                "confidence": 0.99959397315979
+              },
+              {
+                "text": "Date du devis : 17/11/2026",
+                "polygon": [
+                  [
+                    117,
+                    354
+                  ],
+                  [
+                    505,
+                    351
+                  ],
+                  [
+                    506,
+                    388
+                  ],
+                  [
+                    117,
+                    390
+                  ]
+                ],
+                "confidence": 0.9948915839195251
+              },
+              {
+                "text": "Vehicule : TEST-001",
+                "polygon": [
+                  [
+                    117,
+                    454
+                  ],
+                  [
+                    416,
+                    452
+                  ],
+                  [
+                    416,
+                    489
+                  ],
+                  [
+                    117,
+                    492
+                  ]
+                ],
+                "confidence": 0.9780933260917664
+              },
+              {
+                "text": "Zone : Carrosserie",
+                "polygon": [
+                  [
+                    116,
+                    552
+                  ],
+                  [
+                    387,
+                    554
+                  ],
+                  [
+                    387,
+                    592
+                  ],
+                  [
+                    115,
+                    590
+                  ]
+                ],
+                "confidence": 0.9937934875488281
+              },
+              {
+                "text": "Montant total TTC : 1 850 EUR",
+                "polygon": [
+                  [
+                    116,
+                    752
+                  ],
+                  [
+                    562,
+                    754
+                  ],
+                  [
+                    562,
+                    790
+                  ],
+                  [
+                    116,
+                    788
+                  ]
+                ],
+                "confidence": 0.9993643164634705
+              }
+            ],
+            "ocr_model": "PP-OCRv5-mobile/latin",
+            "reference": "EST-DEMO-001",
+            "amount_eur": "1850.00",
+            "estimate_date": "2026-11-17",
+            "document_sha256": "0f1040f4240101e2f95d39ef59fceccf148e58e6db7e5edf7ae28e1ff12940d1",
+            "original_format": "png",
+            "confidence_method": "minimum des scores OCR de la page ; non calibré",
+            "extraction_method": "PaddleOCR/local",
+            "extraction_ambiguous": false
+          },
+          "confidence": 0.9780933260917664,
+          "source_ref": "ad610a5f-8d26-44bb-a5b6-c59fb7e9f532.png#page=1&Montant-total-TTC",
+          "evidence_id": "ev-doc-0-p1-amount-0",
+          "source_type": "pdf"
+        }
+      ],
+      "errors": [],
+      "retrieval_mode": "bm25+multilingual-e5-small/rrf"
+    },
+    {
+      "fixture": "devis-scan.pdf",
+      "claim_id": "CLM-OCR-3b1d06b373",
+      "seconds": 10.722,
+      "decision": {
+        "route": "automatic",
+        "states": [],
+        "clauses": [
+          "C-01",
+          "C-05"
+        ],
+        "claim_id": "CLM-OCR-3b1d06b373",
+        "decision": "covered",
+        "citations": [
+          "ev-form-declaration",
+          "ev-policy-facts",
+          "ev-checks-common",
+          "ev-doc-0-p1-amount-0",
+          "ev-contract-c-01",
+          "ev-contract-c-05"
+        ],
+        "confidence": 0.9746149182319641,
+        "fraud_risk": "low",
+        "explanation": "Collision garantie, preuves documentaires cohérentes. Devis 1850.00 EUR − franchise 300 EUR = 1550.00 EUR.",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "fraud_available": true,
+        "confidence_method": "minimum des transcriptions utilisées ; non calibré",
+        "needs_human_review": false,
+        "eligible_amount_eur": 1550.0
+      },
+      "estimates": [
+        {
+          "claim": "Le devis indique 1850.00 EUR TTC.",
+          "attributes": {
+            "kind": "estimate",
+            "page": 1,
+            "zone": "Carrosserie",
+            "excerpt": "Montant total TTC: 1 850 EUR",
+            "vehicle": "TEST-001",
+            "currency": "EUR",
+            "ocr_lines": [
+              {
+                "text": "DEVIS FICTIF - REPARATION",
+                "polygon": [
+                  [
+                    87,
+                    92
+                  ],
+                  [
+                    509,
+                    94
+                  ],
+                  [
+                    509,
+                    129
+                  ],
+                  [
+                    87,
+                    126
+                  ]
+                ],
+                "confidence": 0.9746149182319641
+              },
+              {
+                "text": "Reference : EST-DEMO-001",
+                "polygon": [
+                  [
+                    89,
+                    190
+                  ],
+                  [
+                    395,
+                    190
+                  ],
+                  [
+                    395,
+                    218
+                  ],
+                  [
+                    89,
+                    218
+                  ]
+                ],
+                "confidence": 0.9988800883293152
+              },
+              {
+                "text": "Date du devis : 17/11/2026",
+                "polygon": [
+                  [
+                    89,
+                    265
+                  ],
+                  [
+                    379,
+                    265
+                  ],
+                  [
+                    379,
+                    292
+                  ],
+                  [
+                    89,
+                    292
+                  ]
+                ],
+                "confidence": 0.9901527762413025
+              },
+              {
+                "text": "Vehicule : TEST-001",
+                "polygon": [
+                  [
+                    87,
+                    340
+                  ],
+                  [
+                    312,
+                    340
+                  ],
+                  [
+                    312,
+                    367
+                  ],
+                  [
+                    87,
+                    367
+                  ]
+                ],
+                "confidence": 0.991080105304718
+              },
+              {
+                "text": "Zone : Carrosserie",
+                "polygon": [
+                  [
+                    88,
+                    415
+                  ],
+                  [
+                    290,
+                    415
+                  ],
+                  [
+                    290,
+                    442
+                  ],
+                  [
+                    88,
+                    442
+                  ]
+                ],
+                "confidence": 0.9995198845863342
+              },
+              {
+                "text": "Montant total TTC : 1 850 EUR",
+                "polygon": [
+                  [
+                    89,
+                    565
+                  ],
+                  [
+                    421,
+                    565
+                  ],
+                  [
+                    421,
+                    592
+                  ],
+                  [
+                    89,
+                    592
+                  ]
+                ],
+                "confidence": 0.9873600006103516
+              }
+            ],
+            "ocr_model": "PP-OCRv5-mobile/latin",
+            "reference": "EST-DEMO-001",
+            "amount_eur": "1850.00",
+            "estimate_date": "2026-11-17",
+            "document_sha256": "50e2d7e2fae51611eeace4751481c8e5fe30cb441450c3225cd3268423980af9",
+            "original_format": "pdf",
+            "confidence_method": "minimum des scores OCR de la page ; non calibré",
+            "extraction_method": "PaddleOCR/local",
+            "extraction_ambiguous": false
+          },
+          "confidence": 0.9746149182319641,
+          "source_ref": "fefbea30-b28b-4069-b4f0-c40c619277f3.pdf#page=1&Montant-total-TTC",
+          "evidence_id": "ev-doc-0-p1-amount-0",
+          "source_type": "pdf"
+        }
+      ],
+      "errors": [],
+      "retrieval_mode": "bm25+multilingual-e5-small/rrf"
+    },
+    {
+      "fixture": "illisible.png",
+      "claim_id": "CLM-OCR-3eb51e59cb",
+      "seconds": 8.312,
+      "decision": {
+        "route": "human_review",
+        "states": [
+          "needs_human_review"
+        ],
+        "clauses": [
+          "C-03"
+        ],
+        "claim_id": "CLM-OCR-3eb51e59cb",
+        "decision": "undetermined",
+        "citations": [
+          "ev-form-declaration",
+          "ev-policy-facts",
+          "ev-checks-common",
+          "ev-contract-c-03"
+        ],
+        "confidence": 1.0,
+        "fraud_risk": "unknown",
+        "explanation": "Les preuves ou les conditions de garantie sont insuffisantes. Un complément ou une revue humaine est nécessaire.",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "fraud_available": false,
+        "confidence_method": "minimum des transcriptions utilisées ; non calibré",
+        "needs_human_review": true,
+        "eligible_amount_eur": null
+      },
+      "estimates": [],
+      "errors": [
+        "low_quality: image sombre, surexposée ou sans contours",
+        "provider_unavailable: pièce non autorisée pour transmission distante"
+      ],
+      "retrieval_mode": "bm25+multilingual-e5-small/rrf"
+    }
+  ],
+  "threshold": "OCR page minimum >= 0.90 required; otherwise human review",
+  "no_external_ocr_api": true
+}

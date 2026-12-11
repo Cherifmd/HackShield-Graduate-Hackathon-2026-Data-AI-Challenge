@@ -1,0 +1,13 @@
+# Reuses the small ONNX/tokenizer runtime installed by the audio dependency set.
+services:
+  api:
+    build:
+      args:
+        INSTALL_AUDIO: "true"
+    volumes:
+      - type: bind
+        source: ./models/e5
+        target: /e5-models
+        read_only: true
+    environment:
+      E5_MODEL_PATH: /e5-models/multilingual-e5-small-int8

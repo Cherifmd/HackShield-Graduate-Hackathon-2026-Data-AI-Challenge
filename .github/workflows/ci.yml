@@ -43,6 +43,8 @@ jobs:
       - name: Browser journeys
         working-directory: frontend
         run: |
+          mkdir -p ../.runtime
+          docker compose cp api:/storage/manager-access.json ../.runtime/docker-manager-access.json
           npx playwright install --with-deps chromium
           npx playwright test
       - name: Collect logs on failure

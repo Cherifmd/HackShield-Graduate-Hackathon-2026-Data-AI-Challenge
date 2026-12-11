@@ -137,3 +137,42 @@ Profil unique : `HACKATHON_AXA`. Aucun déploiement Azure autorisé.
 - Répétition orale chronométrée à faire par l'équipe.
 - Test photo indépendant, séparation par véhicule, droits/licence de redistribution des poids à confirmer avant partage ; validation et inférence pilote distinguées du test final.
 - Modèles réels OCR, audio et E5 non évalués ; adaptateurs et replis testés, limites documentées.
+
+## Extension avancée autorisée — 11 décembre 2026
+
+- Cherif demande de poursuivre le parcours avancé avec le pilote YOLO actuel ; aucune nouvelle version des poids ne doit être sélectionnée avant son signalement.
+- SHA du modèle conservé : `218380b2044327a780173c1848d862d0845f6af96b2e35f7bb687e35edd9887d`.
+- Priorités : police indépendante, comptes client/gestionnaire, compléments et révisions, approbation et PDF versionné ; travaux asynchrones et suivi réel ; extraction OCR/audio et RAG ensuite.
+- Migration additive 002 : comptes, sessions, polices attribuées, versions de dossier, demandes de complément, travaux persistants, événements et validations humaines. Les dossiers et décisions existants ne sont pas écrasés.
+- Stockage disponible initial : environ 5,8 Go sur C:. Demande non bloquante à Cherif pour l'espace nécessaire aux modèles OCR/audio/recherche ; poursuite du parcours sans télécharger les gros modèles en attendant.
+
+### Parcours client et gestionnaire — vérifié
+
+- Migration additive 002 : comptes, sessions hachées, propriété des dossiers, registre de polices indépendant du sinistre, révisions immuables, travaux persistants, événements, compléments et validations.
+- Le proxy transmet la session HttpOnly ; il ne transforme plus chaque navigateur en gestionnaire via un token partagé. Tests d'accès croisé, révocation, origine et modification de police réussis.
+- Un gestionnaire peut demander un complément, corriger les faits dans une nouvelle révision, puis approuver une proposition déterminée. Le PDF est lié à la validation et à la révision ; les anciens résultats restent conservés. Une proposition indéterminée ne peut pas être approuvée.
+- File locale à un worker, reprise bornée après redémarrage, déduplication des soumissions et progression issue d'événements réels. Suivi des travaux, latences, erreurs, appels et tokens observés ; coût non inventé.
+- Premiers contrôles : 39 tests réussis Windows et Docker ; évaluation 4/4 publics et 4/4 variantes ; trois parcours Playwright réussis, dont client mobile → complément → révision 2 → calcul 1 550 EUR → validation → PDF.
+- Les tests navigateur ont révélé deux défauts corrigés : sélection de police avant chargement et affichage transitoire d'un ancien résultat pendant une nouvelle analyse.
+
+### Audio local et recherche dense — contrôles réels
+
+- Solution allégée retenue après examen de l'espace : Whisper Base, environ 148 Mo de fichiers, et E5 int8 ONNX, environ 135 Mo. Téléchargements explicites depuis les dépôts officiels, révisions et empreintes conservées. Aucun téléchargement au démarrage ou à l'inférence ; aucun nouveau secret requis.
+- `scripts/smoke_audio.py` : vrai Faster-Whisper 1.2.1 CPU int8, voix française synthétique Hortense, une phrase claire, sa copie bruitée et un silence. WER normalisé 0 puis 0,1364 ; silence sans preuve inventée. Ce n'est pas une évaluation de locuteurs réels.
+- `scripts/smoke_portal_modalities.py` : dépôt réel WAV + devis TXT, travail Docker, trois preuves audio horodatées, calcul 1 550 EUR, validation gestionnaire et PDF client vérifiés. Voir `results/audio-workflow-smoke.json`.
+- Les hypothèses audio restent séparées des faits documentaires ; une contradiction explicite appelle confirmation humaine sans augmenter le score de fraude. Accent, stress et voix ne sont pas utilisés.
+- `scripts/smoke_e5.py` : modèle réel officiel quantifié, vecteurs 384 dimensions, préfixes query/passage, mean pooling masqué, normalisation et RRF avec BM25. Accord top-1 de 4/5 sur cinq requêtes synthétiques rédigées pour ce contrôle ; pas de benchmark indépendant. Toutes les clauses restent examinées.
+- Les dépendances Paddle exigent une autre version de NumPy : préparation d'un service OCR local interne distinct pour préserver les dépendances principales. Poids officiels détecteur mobile et reconnaissance latin téléchargés explicitement (environ 13 Mo), empreintes vérifiées. Test d'inférence OCR bout en bout encore en cours à ce point du journal.
+
+### Contrôles finaux de l'extension — terminés localement
+
+- PaddleOCR réel via service privé : PNG de devis et PDF constitué uniquement de pixels, chacun avec total 1 850 EUR extrait et calcul 1 550 EUR ; image blanche sans montant en revue humaine. Relevé `results/ocr-smoke.json` ; aucun benchmark documentaire réel revendiqué.
+- Dossier multimodal unique réellement exécuté : trois pièces fictives (WAV, PNG de devis, SVG véhicule), Whisper horodaté, PaddleOCR, YOLO v1 inchangé, une observation Gemini, E5 + BM25/RRF, décision couverte 1 550 EUR, approbation et PDF client. Contrôle d'intégration en 18,302 s, non représentatif de latence ; `results/complete-journey.json`.
+- Dossier de test local prêt dans `.runtime/demo-client/` : pièces, `LIRE-MOI.txt` et PDF validé. Les modèles et accès restent privés. Accès opérateur Docker dans `.runtime/docker-manager-access.json`, distinct du fichier natif.
+- Réinitialisation du consentement distant à chaque révision, y compris après complément d'un exemple du kit ; test spécifique réussi. Une relance échouée ne présente plus l'ancienne proposition comme actuelle ; l'historique reste conservé.
+- Dernière suite complète : **48 tests réussis sur Windows**, puis **48 dans Docker avec modèles** et **48 dans une copie sans .env ni poids privés**. Contrôles ciblés supplémentaires après la protection contre une ancienne proposition : 7/7 réussis.
+- Derniers parcours Playwright de la configuration complète : **3/3 réussis**, dont sélection de dossier pendant un chargement retardé, client mobile avec complément/réanalyse/validation/PDF et tableaux opérationnels. Captures `results/ui-*.png` mises à jour.
+- La copie propre démarre sur 13000/18000 ; évaluation **4/4 publics et 4/4 variantes**. Services de reproduction arrêtés après contrôle en préservant les volumes ; démonstration multimodale principale laissée active sur 3000/8000.
+- Rapport public régénéré : **6 pages non vides, textes extractibles**, avec limites des contrôles réels et du pilote YOLO. Soutenance orale et coordonnées privées de l'équipe restent à compléter par les membres.
+- Environ 4,5 Go restent sur C: après installation des modèles compacts et du service isolé ; aucune suppression des caches ou volumes de l'utilisateur. Aucun nouveau secret externe requis, aucune ressource Azure créée.
+- Publication de cette extension et vérification de sa CI : prochaine vérification, sans push vers le dépôt central.

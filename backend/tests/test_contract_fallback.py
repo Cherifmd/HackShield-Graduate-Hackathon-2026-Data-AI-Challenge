@@ -13,3 +13,11 @@ def test_lexical_contract_version(monkeypatch):
     clauses,mode=retrieve('mechanical failure without collision')
     assert mode=='bm25'
     assert all(len(e.attributes['contract_version'])==64 for e in clauses)
+
+
+def test_policy_cannot_silently_select_a_different_contract_version():
+    import pytest
+    with pytest.raises(ValueError,match='Contract version'):
+        retrieve('collision',contract_id='unregistered-contract')
+    with pytest.raises(ValueError,match='Contract version'):
+        retrieve('collision',contract_id='hackathon-auto',expected_version='0'*64)

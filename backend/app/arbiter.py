@@ -38,6 +38,9 @@ def arbitrate(snapshot: dict) -> dict:
         route='fraud_review'; applicable=(['C-01'] if event=='collision' else [])+['C-04']
         explanation='Des contradictions matérielles entre la déclaration et les pièces liées nécessitent une revue spécialisée. Elles ne prouvent pas une fraude.'
         refs += [r for rs in s.fraud.signal_evidence.values() for r in rs]
+    elif check.get('cross_modal_ambiguity'):
+        explanation='La transcription audio contient des informations différentes du formulaire. Une confirmation humaine est nécessaire ; aucune fraude n’est déduite de la voix.'
+        refs+=check.get('cross_modal_references',[])
     elif event=='mechanical_failure' and policy and temporal and facts.get('description'):
         decision='not_covered'; route='automatic'; applicable=['C-02']
         explanation='La déclaration décrit une panne mécanique sans collision assurée, exclue par C-02. Aucun règlement n’est calculé.'
@@ -103,6 +106,13 @@ def validate_citations(decision, snapshot):
         expected={'C-02'}
         if facts.get('event_type')!='mechanical_failure':
             raise CitationInvalid('citation_invalid: exclusion hors sujet')
+        policy=kinds['policy'].attributes
+        if (not all((facts.get('incident_date'),policy.get('effective_from'),policy.get('effective_to')))
+            or not date.fromisoformat(policy['effective_from'])<=date.fromisoformat(facts['incident_date'])<=date.fromisoformat(policy['effective_to'])
+            or kinds['checks'].attributes.get('cross_modal_ambiguity')
+            or kinds['checks'].attributes.get('material_contradictions')
+            or not facts.get('description')):
+            raise CitationInvalid('citation_invalid: exclusion non soutenue par les faits actuels')
     else:
         expected={'C-03'}
     if decision['route'] not in ('automatic','human_review','fraud_review'):

@@ -1,6 +1,6 @@
 {
   "status": "measured",
-  "generated_at": "2026-12-10T21:52:26.105533+00:00",
+  "generated_at": "2026-12-11T02:50:27.733237+00:00",
   "mode": "local",
   "profile": "HACKATHON_AXA",
   "public": {
@@ -12,8 +12,8 @@
     "citation_validity_rate": 1.0,
     "rule_relevance_checks_passed": true,
     "semantic_relevance_human_audit": null,
-    "latency_mean_ms": 1435.2765,
-    "latency_p95_ms": 1887.5183499999998,
+    "latency_mean_ms": 2383.3849999999998,
+    "latency_p95_ms": 3099.78385,
     "cases": [
       {
         "claim_id": "CLM-SYN-001",
@@ -25,7 +25,7 @@
         "risk": "low",
         "risk_correct": true,
         "eligible_amount_eur": 1550.0,
-        "duration_ms": 1911.283,
+        "duration_ms": 1862.59,
         "errors": []
       },
       {
@@ -38,7 +38,7 @@
         "risk": "unknown",
         "risk_correct": true,
         "eligible_amount_eur": null,
-        "duration_ms": 1091.231,
+        "duration_ms": 1945.647,
         "errors": []
       },
       {
@@ -51,7 +51,7 @@
         "risk": "high",
         "risk_correct": true,
         "eligible_amount_eur": null,
-        "duration_ms": 1752.852,
+        "duration_ms": 2523.891,
         "errors": []
       },
       {
@@ -64,7 +64,7 @@
         "risk": "low",
         "risk_correct": true,
         "eligible_amount_eur": null,
-        "duration_ms": 985.74,
+        "duration_ms": 3201.412,
         "errors": []
       }
     ]
@@ -79,7 +79,7 @@
         "route": "automatic",
         "net": 0.0,
         "correct": true,
-        "duration_ms": 1420.618
+        "duration_ms": 2130.446
       },
       {
         "name": "expired_policy",
@@ -87,7 +87,7 @@
         "route": "human_review",
         "net": null,
         "correct": true,
-        "duration_ms": 1200.457
+        "duration_ms": 2280.587
       },
       {
         "name": "mechanical_relevant_estimate",
@@ -95,7 +95,7 @@
         "route": "automatic",
         "net": null,
         "correct": true,
-        "duration_ms": 1358.177
+        "duration_ms": 1256.533
       },
       {
         "name": "decimal_arithmetic",
@@ -103,7 +103,7 @@
         "route": "automatic",
         "net": 1000.25,
         "correct": true,
-        "duration_ms": 1427.112
+        "duration_ms": 1411.286
       }
     ],
     "protocol": "Synthetic authored before rules; first evaluated after public regression; no prompt tuning. Tiny convenience split, no population inference."
@@ -121,8 +121,8 @@
   "agents": {
     "calls": {
       "form": 4,
-      "vision": 3,
-      "documents": 3
+      "documents": 3,
+      "vision": 3
     },
     "calls_with_errors": {}
   },
@@ -145,7 +145,7 @@
     "yolo": null,
     "gemini": null,
     "combined": null,
-    "status": "not_measured_colab_required"
+    "status": "independent_photo_test_not_available"
   },
   "limitations": [
     "Public cases are regression cases, not generalization evidence.",

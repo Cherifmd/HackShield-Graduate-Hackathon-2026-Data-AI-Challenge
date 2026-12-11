@@ -1,0 +1,218 @@
+{
+  "status": "actual_local_model_verified",
+  "model": "faster-whisper-base",
+  "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "runtime": "Windows-11-10.0.26300-SP0",
+  "fixtures": "One French Windows Hortense synthetic utterance, one deterministic noisy copy, one silence. No real speaker benchmark.",
+  "reference": "Le sinistre est une collision en stationnement. La date du sinistre est le 17 novembre 2026. Le montant est de 1850 euros.",
+  "normalization": "WER: lowercase, accent removal, punctuation removal; numbers remain literal",
+  "samples": [
+    {
+      "fixture": "clear",
+      "seconds": 5.181,
+      "transcript": "Le Sinistre est une collision en stationnement. La date du Sinistre est le 17 novembre 2026. Le montant est de 1850 euros.",
+      "wer": 0.0,
+      "evidence_count": 3,
+      "errors": [],
+      "evidences": [
+        {
+          "evidence_id": "ev-audio-clear-0",
+          "source_type": "audio",
+          "source_ref": "clear.wav#t=0.00,3.80",
+          "claim": "Le Sinistre est une collision en stationnement.",
+          "confidence": 0.6883052532890825,
+          "attributes": {
+            "kind": "transcript",
+            "start": 0.0,
+            "end": 3.8,
+            "not_used_for_fraud": true,
+            "model": "faster-whisper-base",
+            "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+            "document_sha256": "f4bb0aea41b5b1d90e5b053fda16f48ba305cdd25cb18252f26f9f1fc2c5a6dc",
+            "quality": {
+              "duration_seconds": 12.534,
+              "sample_rate": 16000,
+              "rms": 0.0959322452545166
+            },
+            "avg_logprob": -0.3735228573403707,
+            "no_speech_probability": 0.0022459954489022493,
+            "facts": {
+              "event_type": "collision"
+            },
+            "hypothesis": true,
+            "requires_confirmation": true,
+            "confidence_method": "exp(avg_logprob), plafonné à 0,95 ; non calibré"
+          }
+        },
+        {
+          "evidence_id": "ev-audio-clear-1",
+          "source_type": "audio",
+          "source_ref": "clear.wav#t=3.80,8.60",
+          "claim": "La date du Sinistre est le 17 novembre 2026.",
+          "confidence": 0.6883052532890825,
+          "attributes": {
+            "kind": "transcript",
+            "start": 3.8,
+            "end": 8.6,
+            "not_used_for_fraud": true,
+            "model": "faster-whisper-base",
+            "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+            "document_sha256": "f4bb0aea41b5b1d90e5b053fda16f48ba305cdd25cb18252f26f9f1fc2c5a6dc",
+            "quality": {
+              "duration_seconds": 12.534,
+              "sample_rate": 16000,
+              "rms": 0.0959322452545166
+            },
+            "avg_logprob": -0.3735228573403707,
+            "no_speech_probability": 0.0022459954489022493,
+            "facts": {
+              "incident_date": "2026-11-17"
+            },
+            "hypothesis": true,
+            "requires_confirmation": true,
+            "confidence_method": "exp(avg_logprob), plafonné à 0,95 ; non calibré"
+          }
+        },
+        {
+          "evidence_id": "ev-audio-clear-2",
+          "source_type": "audio",
+          "source_ref": "clear.wav#t=8.60,12.40",
+          "claim": "Le montant est de 1850 euros.",
+          "confidence": 0.6883052532890825,
+          "attributes": {
+            "kind": "transcript",
+            "start": 8.6,
+            "end": 12.4,
+            "not_used_for_fraud": true,
+            "model": "faster-whisper-base",
+            "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+            "document_sha256": "f4bb0aea41b5b1d90e5b053fda16f48ba305cdd25cb18252f26f9f1fc2c5a6dc",
+            "quality": {
+              "duration_seconds": 12.534,
+              "sample_rate": 16000,
+              "rms": 0.0959322452545166
+            },
+            "avg_logprob": -0.3735228573403707,
+            "no_speech_probability": 0.0022459954489022493,
+            "facts": {
+              "amount_eur": "1850.00"
+            },
+            "hypothesis": true,
+            "requires_confirmation": true,
+            "confidence_method": "exp(avg_logprob), plafonné à 0,95 ; non calibré"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "noisy_10db",
+      "seconds": 3.602,
+      "transcript": "Le cinicre est une collision en stationnement. La date du cinicre est le 17 novembre 2020. Le montant est de 1850 euros.",
+      "wer": 0.13636363636363635,
+      "evidence_count": 3,
+      "errors": [],
+      "evidences": [
+        {
+          "evidence_id": "ev-audio-noisy-10db-0",
+          "source_type": "audio",
+          "source_ref": "noisy_10db.wav#t=0.00,3.12",
+          "claim": "Le cinicre est une collision en stationnement.",
+          "confidence": 0.5583557299838008,
+          "attributes": {
+            "kind": "transcript",
+            "start": 0.0,
+            "end": 3.12,
+            "not_used_for_fraud": true,
+            "model": "faster-whisper-base",
+            "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+            "document_sha256": "abc0206579b54b4799fbbe9e41373cb291391fc40d62d3de00fb17f760de7415",
+            "quality": {
+              "duration_seconds": 12.534,
+              "sample_rate": 16000,
+              "rms": 0.10078556090593338
+            },
+            "avg_logprob": -0.5827590107917786,
+            "no_speech_probability": 0.018902484327554703,
+            "facts": {},
+            "hypothesis": true,
+            "requires_confirmation": true,
+            "confidence_method": "exp(avg_logprob), plafonné à 0,95 ; non calibré"
+          }
+        },
+        {
+          "evidence_id": "ev-audio-noisy-10db-1",
+          "source_type": "audio",
+          "source_ref": "noisy_10db.wav#t=3.96,7.76",
+          "claim": "La date du cinicre est le 17 novembre 2020.",
+          "confidence": 0.5583557299838008,
+          "attributes": {
+            "kind": "transcript",
+            "start": 3.96,
+            "end": 7.76,
+            "not_used_for_fraud": true,
+            "model": "faster-whisper-base",
+            "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+            "document_sha256": "abc0206579b54b4799fbbe9e41373cb291391fc40d62d3de00fb17f760de7415",
+            "quality": {
+              "duration_seconds": 12.534,
+              "sample_rate": 16000,
+              "rms": 0.10078556090593338
+            },
+            "avg_logprob": -0.5827590107917786,
+            "no_speech_probability": 0.018902484327554703,
+            "facts": {},
+            "hypothesis": true,
+            "requires_confirmation": true,
+            "confidence_method": "exp(avg_logprob), plafonné à 0,95 ; non calibré"
+          }
+        },
+        {
+          "evidence_id": "ev-audio-noisy-10db-2",
+          "source_type": "audio",
+          "source_ref": "noisy_10db.wav#t=8.72,11.72",
+          "claim": "Le montant est de 1850 euros.",
+          "confidence": 0.5583557299838008,
+          "attributes": {
+            "kind": "transcript",
+            "start": 8.72,
+            "end": 11.72,
+            "not_used_for_fraud": true,
+            "model": "faster-whisper-base",
+            "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+            "document_sha256": "abc0206579b54b4799fbbe9e41373cb291391fc40d62d3de00fb17f760de7415",
+            "quality": {
+              "duration_seconds": 12.534,
+              "sample_rate": 16000,
+              "rms": 0.10078556090593338
+            },
+            "avg_logprob": -0.5827590107917786,
+            "no_speech_probability": 0.018902484327554703,
+            "facts": {
+              "amount_eur": "1850.00"
+            },
+            "hypothesis": true,
+            "requires_confirmation": true,
+            "confidence_method": "exp(avg_logprob), plafonné à 0,95 ; non calibré"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "silence",
+      "seconds": 0.257,
+      "transcript": "",
+      "wer": null,
+      "evidence_count": 0,
+      "errors": [
+        "low_quality: audio silencieux ; aucune transcription inventée"
+      ],
+      "evidences": []
+    }
+  ],
+  "cost_api_eur": 0,
+  "limitations": [
+    "Single synthetic voice and sentence; no generalization claim",
+    "French language forced; dialects and spontaneous speech not evaluated",
+    "ASR hypotheses require confirmation; no acoustic or accent-based fraud scoring"
+  ]
+}

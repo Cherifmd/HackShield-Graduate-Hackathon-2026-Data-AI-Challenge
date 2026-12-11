@@ -1,0 +1,69 @@
+{
+  "models": [
+    {
+      "model_id": "PP-OCRv5_mobile_det",
+      "source": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det",
+      "revision": "0d63e78e2b680928f6b1747d76a08db6e645efb7",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 2871,
+          "sha256": "7ac1c33f377ba58561f4b89d3180b6add2b7c5c60a4edac90fa4e0ceccdc6665",
+          "source_sha256_verified": false
+        },
+        {
+          "file": "inference.json",
+          "bytes": 229777,
+          "sha256": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+          "source_sha256_verified": false
+        },
+        {
+          "file": "inference.pdiparams",
+          "bytes": 4692937,
+          "sha256": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+          "source_sha256_verified": true
+        },
+        {
+          "file": "inference.yml",
+          "bytes": 903,
+          "sha256": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+          "source_sha256_verified": false
+        }
+      ]
+    },
+    {
+      "model_id": "latin_PP-OCRv5_mobile_rec",
+      "source": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec",
+      "revision": "ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "file": "config.json",
+          "bytes": 17742,
+          "sha256": "e0f5ccc44fe86254956f27746058bc4cf88d86145668cecf22ba5dd962483c80",
+          "source_sha256_verified": false
+        },
+        {
+          "file": "inference.json",
+          "bytes": 217712,
+          "sha256": "820b2ee8e5072de5156c3d55124c2b03c82ef278d59f453f857c0789bacb4da1",
+          "source_sha256_verified": false
+        },
+        {
+          "file": "inference.pdiparams",
+          "bytes": 7965915,
+          "sha256": "53cdc8b481a7394bb108f96d0fb3432b0a8f392e22c7d18f06dbb2d42b8b25f9",
+          "source_sha256_verified": true
+        },
+        {
+          "file": "inference.yml",
+          "bytes": 6817,
+          "sha256": "0bbe984570f597af3638e50bdf2e8276f3ab26a61966096538b3b0d1849f5c84",
+          "source_sha256_verified": false
+        }
+      ]
+    }
+  ],
+  "usage": "CPU PaddleOCR 3.8; orientation and unwarping disabled; Latin recognition for French."
+}

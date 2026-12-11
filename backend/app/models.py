@@ -34,6 +34,8 @@ class Policy(BaseModel):
     effective_from: Date | None = None
     effective_to: Date | None = None
     product: str | None = None
+    contract_id: str | None = None
+    contract_version: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
 
     @model_validator(mode='after')
     def dates(self):

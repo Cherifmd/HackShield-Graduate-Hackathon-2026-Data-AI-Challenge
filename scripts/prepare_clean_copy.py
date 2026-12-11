@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 target=ROOT/'.runtime'/('clean-'+uuid.uuid4().hex[:12])
 assert target.resolve().is_relative_to((ROOT/'.runtime').resolve())
 target.mkdir(parents=True)
-directories=['backend','frontend','config','contracts','ml','scripts','.github','docs']
+directories=['backend','frontend','config','contracts','ml','scripts','.github','docs','ocr']
 ignored={'.git','.venv','.runtime','node_modules','.next','__pycache__','.pytest_cache','test-results','playwright-report','.ipynb_checkpoints'}
 count=0
 for directory in directories:
@@ -20,7 +20,7 @@ for directory in directories:
         destination=target/rel;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,destination);count+=1
 for directory in ['data/sample-claim','data/synthetic-dataset']:
     shutil.copytree(ROOT/directory,target/directory)
-for filename in ['README.md','BRIEF.md','ARCHITECTURE.md','DATASETS.md','EVALUATION.md','EVALUATOR_GUIDE.md','RESULTS_EXPECTATIONS.md','SUBMISSION.md','COLLABORATION.md','.env.example','.gitignore','.gitattributes','.dockerignore','pytest.ini','compose.yaml','compose.repro.yaml','compose.models.yaml']:
+for filename in ['README.md','BRIEF.md','ARCHITECTURE.md','DATASETS.md','EVALUATION.md','EVALUATOR_GUIDE.md','RESULTS_EXPECTATIONS.md','SUBMISSION.md','COLLABORATION.md','.env.example','.gitignore','.gitattributes','.dockerignore','pytest.ini','compose.yaml','compose.repro.yaml','compose.models.yaml','compose.audio.yaml','compose.e5.yaml','compose.ocr.yaml']:
     source=ROOT/filename
     if source.is_file():shutil.copy2(source,target/filename)
 (target/'results').mkdir()

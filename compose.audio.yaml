@@ -1,0 +1,14 @@
+# Local optional speech, no provider key and no model download at startup.
+services:
+  api:
+    build:
+      args:
+        INSTALL_AUDIO: "true"
+    volumes:
+      - type: bind
+        source: ./models/audio
+        target: /audio-models
+        read_only: true
+    environment:
+      AUDIO_MODE: local
+      WHISPER_MODEL_PATH: /audio-models/faster-whisper-base

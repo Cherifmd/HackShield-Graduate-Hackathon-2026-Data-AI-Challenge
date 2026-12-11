@@ -14,6 +14,11 @@ assert remote==EXPECTED and branch=='BRANCH_CELLUNOVA','Wrong delivery target'
 paths=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0')
 private=dotenv_values(ROOT/'.env') if (ROOT/'.env').is_file() else {}
 secrets=[v.encode() for k,v in private.items() if v and any(s in k for s in ('KEY','TOKEN','SECRET')) and len(v)>=12]
+for name in ('manager-access.json','docker-manager-access.json'):
+    path=ROOT/'.runtime'/name
+    if path.is_file():
+        password=json.loads(path.read_text(encoding='utf-8')).get('password')
+        if password:secrets.append(password.encode())
 failures=[];count=0
 for relative in sorted(set(paths)-{''}):
     path=ROOT/relative

@@ -6,9 +6,10 @@ import uuid
 from contextlib import contextmanager
 
 from .settings import ROOT, STORAGE
+from .workflow_repository import WorkflowRepository
 
 
-class Repository:
+class Repository(WorkflowRepository):
     def __init__(self,path=None):
         self.url=os.getenv('DATABASE_URL','') if path is None else ''
         STORAGE.mkdir(parents=True,exist_ok=True)
@@ -24,6 +25,9 @@ class Repository:
         try:
             yield connection
             connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
         finally:
             connection.close()
 
@@ -35,6 +39,7 @@ class Repository:
                 conn.executescript('''CREATE TABLE IF NOT EXISTS claims (claim_id TEXT PRIMARY KEY,payload TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
                 CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY,claim_id TEXT NOT NULL,payload TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
                 CREATE TABLE IF NOT EXISTS corrections (correction_id TEXT PRIMARY KEY,claim_id TEXT NOT NULL,payload TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP);''')
+        self.initialize_workflow()
 
     def execute(self,conn,sql,params=()):
         return conn.execute(sql.replace('?', '%s') if self.url else sql,params)
@@ -42,9 +47,15 @@ class Repository:
     def put_claim(self,identifier,payload):
         with self.connection() as conn:
             cursor=self.execute(conn,'INSERT INTO claims(claim_id,payload) VALUES (?,?) ON CONFLICT DO NOTHING',(identifier,json.dumps(payload)))
-            return cursor.rowcount==1
+            inserted=cursor.rowcount==1
+        if inserted: self.ensure_workflow(identifier,payload,payload.get('owner_id'))
+        return inserted
 
     def get_claim(self,identifier):
+        try:
+            return self.revision_payload(identifier)
+        except KeyError:
+            pass
         with self.connection() as conn:
             row=self.execute(conn,'SELECT payload FROM claims WHERE claim_id=?',(identifier,)).fetchone()
         if row is None: raise KeyError(identifier)

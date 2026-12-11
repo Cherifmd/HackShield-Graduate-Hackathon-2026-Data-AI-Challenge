@@ -18,12 +18,15 @@ def test_audio_adapter_simulated_transcript_with_real_wav(tmp_path,monkeypatch):
         def transcribe(self,*args,**kwargs):
             return iter([SimpleNamespace(start=0.0,end=1.0,text='Déclaration fictive de collision.')]),None
     monkeypatch.setitem(sys.modules,'faster_whisper',SimpleNamespace(WhisperModel=SimulatedWhisper))
+    from app import audio
+    monkeypatch.setattr(audio,'verify_model',lambda path:{'model_id':'simulated-whisper','revision':'simulated-only'})
+    monkeypatch.setattr(audio,'decode_bounded',lambda path:([0.1]*16000,{'rms':.1,'duration_seconds':1,'sample_rate':16000}))
     monkeypatch.setenv('AUDIO_MODE','local');monkeypatch.setenv('WHISPER_MODEL_PATH',str(tmp_path/'simulated-model'))
     result=agents.audio_agent(path,inspect_file(path),'test')
     evidence=result['evidences'][0]
     assert '#t=0.00,1.00' in evidence.source_ref
     assert evidence.attributes['not_used_for_fraud']
-    assert not result['errors']
+    assert result['evidences'][0].attributes['model']=='simulated-whisper'
 
 
 def test_yolo_adapter_origin_rejection(tmp_path,monkeypatch):

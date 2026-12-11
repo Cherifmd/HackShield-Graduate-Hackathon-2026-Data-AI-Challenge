@@ -5,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import main
+from app import auth, workflow_service
 from app.repository import Repository
 
 
@@ -12,8 +13,13 @@ from app.repository import Repository
 def client(tmp_path,monkeypatch):
     monkeypatch.setattr(main,'repository',Repository(tmp_path/'test.sqlite3'))
     monkeypatch.setattr(main,'STORAGE',tmp_path)
+    monkeypatch.setattr(auth,'STORAGE',tmp_path)
+    monkeypatch.setattr(workflow_service,'STORAGE',tmp_path)
+    monkeypatch.setenv('WORKER_ENABLED','false')
+    monkeypatch.setenv('MANAGER_BOOTSTRAP_PASSWORD','test-manager-password')
     monkeypatch.delenv('APP_ACCESS_TOKEN',raising=False)
     with TestClient(main.app) as client:
+        assert client.post('/auth/login',json={'username':'gestionnaire','password':'test-manager-password'}).status_code==200
         yield client
 
 
@@ -49,7 +55,7 @@ def test_incomplete_upload_and_path_rejected(client):
     assert response.status_code==200,response.text
     assert response.json()['missing_evidence']
     assert client.post('/claims/NEW/analyze').json()['decision']['route']=='human_review'
-    assert client.post('/claims',data={'claim':json.dumps(claim)}).status_code==409
+    assert client.post('/claims',data={'claim':json.dumps(claim),'policy':json.dumps(policy)}).status_code==409
     claim.update(claim_id='BAD',attachments=['../../.env'])
     assert client.post('/claims',data={'claim':json.dumps(claim)}).status_code==422
     assert client.get('/claims/CLM-SYN-001/sources/unknown').status_code==404
@@ -57,9 +63,11 @@ def test_incomplete_upload_and_path_rejected(client):
 
 def test_auth_and_invalid_file(client,monkeypatch):
     monkeypatch.setenv('APP_ACCESS_TOKEN','test-token-only')
+    client.cookies.clear()
     assert client.get('/claims').status_code==401
     assert client.get('/claims',headers={'Authorization':'Bearer test-token-only'}).status_code==200
     monkeypatch.delenv('APP_ACCESS_TOKEN')
+    assert client.post('/auth/login',json={'username':'gestionnaire','password':'test-manager-password'}).status_code==200
     claim={'claim_id':'BADFILE','incident':{},'attachments':[]}
     assert client.post('/claims',data={'claim':json.dumps(claim)},files={'files':('fake.pdf',b'bad','application/pdf')}).status_code==422
 

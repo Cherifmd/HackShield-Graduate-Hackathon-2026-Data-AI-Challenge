@@ -54,30 +54,17 @@ def parse_money(raw):
 
 
 def scan_ocr(path: Path):
-    if os.getenv('PADDLE_OCR_ENABLED','false').lower()!='true':
-        return None
-    # Optional local adapters, installed separately. No automatic model download.
-    import pypdfium2 as pdfium
-    from paddleocr import PaddleOCR
-    model_path=os.getenv('PADDLE_MODEL_PATH')
-    if not model_path:
-        raise ValueError('PADDLE_MODEL_PATH required; no automatic download')
-    engine=PaddleOCR(text_recognition_model_dir=model_path)
-    pages=[]
-    pdf=pdfium.PdfDocument(str(path))
-    for p in pdf:
-        image=p.render(scale=1.5).to_pil()
-        import numpy as np
-        predictions=list(engine.predict(np.array(image)))
-        pages.append('\n'.join(t for pred in predictions for t in pred.get('rec_texts',[])))
-    return pages
+    from .ocr import scan
+    return scan(path)
 
 
 def document_agent(path: Path, info: dict, identifier: str):
     pages=info.get('pages',[info.get('text','')])
+    ocr_pages=info.get('ocr_pages',[])
     errors=[]
     if not any(p.strip() for p in pages) and path.suffix.lower()=='.pdf':
-        pages=scan_ocr(path) or []
+        scanned=scan_ocr(path)
+        pages,ocr_pages=scanned if scanned else ([],[])
     if not any(p.strip() for p in pages):
         return {'evidences':[],'errors':['low_quality: document sans texte; OCR indisponible ou inexploitable'],'model':'text/pypdf','version':'1.0.0'}
     evidences=[]
@@ -85,7 +72,7 @@ def document_agent(path: Path, info: dict, identifier: str):
         if re.search(r'ignore.{0,30}(instruction|previous)|system prompt|réponds.*covered',text,re.I):
             errors.append('untrusted_instruction_ignored: contenu documentaire traité comme données')
         fields={}
-        patterns={'reference':r'^R[eé]f[eé]rence\s*:\s*(.+)$','vehicle':r'^V[eé]hicule\s*:\s*(.+)$','zone':r'^Zone\s*:\s*(.+)$','estimate_date':r'^Date du devis\s*:\s*(\d{4}-\d{2}-\d{2})\s*$'}
+        patterns={'reference':r'^R[eé]f[eé]rence\s*:\s*(.+)$','vehicle':r'^V[eé]hicule\s*:\s*(.+)$','zone':r'^Zone\s*:\s*(.+)$','estimate_date':r'^Date du devis\s*:?\s*(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})\s*$'}
         for key,pattern in patterns.items():
             matches=re.findall(pattern,text,re.M|re.I)
             if len(set(matches))>1:
@@ -94,16 +81,25 @@ def document_agent(path: Path, info: dict, identifier: str):
             elif matches:
                 fields[key]=matches[0].strip()
         if fields.get('estimate_date'):
+            if '/' in fields['estimate_date']:
+                day,month,year=map(int,fields['estimate_date'].split('/'))
+                fields['estimate_date']=date(year,month,day).isoformat()
             date.fromisoformat(fields['estimate_date'])
-        totals=re.findall(r'^Montant total TTC\s*:\s*([\d\s.,\u202f\xa0]+)\s*(EUR|€)\s*$',text,re.M|re.I)
+        totals=re.findall(r'^(?:Montant\s+)?total\s+TTC\s*:?\s*([\d\s.,\u202f\xa0]+)\s*(EUR|€)\s*$',text,re.M|re.I)
         for n,(raw,currency) in enumerate(totals):
             amount=parse_money(raw)
             attrs=dict(kind='estimate',amount_eur=str(amount),currency='EUR',original_format=info['original_format'],page=page,excerpt=f'Montant total TTC: {raw.strip()} {currency}',document_sha256=info['sha256'],**fields)
             attrs['extraction_ambiguous']=len(totals)>1 or any(k.endswith('_ambiguous') for k in fields)
-            evidences.append(ev(f'ev-doc-{identifier}-p{page}-amount-{n}','pdf',f'{path.name}#page={page}&Montant-total-TTC',f'Le devis indique {amount} EUR TTC.',**attrs))
+            if ocr_pages:
+                ocr_page=ocr_pages[page-1]
+                attrs.update(extraction_method='PaddleOCR/local',ocr_model=ocr_page['model'],ocr_lines=ocr_page['lines'],confidence_method='minimum des scores OCR de la page ; non calibré')
+                attrs['extraction_ambiguous']|=ocr_page['confidence']<.90
+            evidence=ev(f'ev-doc-{identifier}-p{page}-amount-{n}','pdf',f'{path.name}#page={page}&Montant-total-TTC',f'Le devis indique {amount} EUR TTC.',**attrs)
+            if ocr_pages:evidence.confidence=ocr_pages[page-1]['confidence']
+            evidences.append(evidence)
     if not evidences:
         errors.append('extraction_failed: total TTC EUR absent ou illisible')
-    return {'evidences':evidences,'errors':errors,'model':'text/pypdf/rules','version':'1.0.0'}
+    return {'evidences':evidences,'errors':errors,'model':'PaddleOCR+rules' if ocr_pages else 'text/pypdf/rules','version':'2.0.0'}
 
 
 def gemini_extract(image_bytes: bytes):
@@ -143,6 +139,15 @@ def vision_agent(path: Path, info: dict, identifier: str, mode='local', remote_a
         image=Image.open(io.BytesIO(raw)).convert('RGB')
     else:
         image=Image.open(path).convert('RGB')
+    # A photographed estimate is a document. Pixels alone never supply a damage cost.
+    from . import ocr
+    if ocr.enabled() and path.suffix.lower()!='.svg':
+        try:
+            recognized=ocr.recognize(image)
+            if recognized and re.search(r'\b(devis|total\s+TTC|facture)\b',recognized['text'],re.I):
+                return document_agent(path,info|{'pages':[recognized['text']],'ocr_pages':[recognized]},identifier)
+        except Exception:
+            errors.append('provider_unavailable: OCR local ; pièce visuelle non chiffrée')
     gray=image.convert('L')
     mean=ImageStat.Stat(gray).mean[0]
     edge=ImageStat.Stat(gray.filter(ImageFilter.FIND_EDGES)).stddev[0]
@@ -184,13 +189,5 @@ def vision_agent(path: Path, info: dict, identifier: str, mode='local', remote_a
 
 
 def audio_agent(path: Path, info: dict, identifier: str):
-    mode=os.getenv('AUDIO_MODE','disabled')
-    if mode!='local' or not os.getenv('WHISPER_MODEL_PATH'):
-        return {'evidences':[],'errors':['provider_unavailable: audio local non activé'],'model':'disabled','version':'1.0.0'}
-    from faster_whisper import WhisperModel
-    model=WhisperModel(os.environ['WHISPER_MODEL_PATH'],device='cpu',compute_type='int8',cpu_threads=2,local_files_only=True)
-    segments,_=model.transcribe(str(path),beam_size=1)
-    evidences=[]
-    for n,s in enumerate(segments):
-        evidences.append(ev(f'ev-audio-{identifier}-{n}','audio',f'{path.name}#t={s.start:.2f},{s.end:.2f}',s.text,kind='transcript',start=s.start,end=s.end,not_used_for_fraud=True))
-    return {'evidences':evidences,'errors':[],'model':'faster-whisper/local','version':'1.0.0'}
+    from .audio import transcribe
+    return transcribe(path,info,identifier)

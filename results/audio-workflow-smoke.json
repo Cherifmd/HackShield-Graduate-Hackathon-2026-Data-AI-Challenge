@@ -1,0 +1,43 @@
+{
+  "status": "actual_docker_api_workflow_verified",
+  "claim_id": "CLM-AUDIO-e618ba7590",
+  "job_id": "aa82d51a-a995-48d1-b313-6880f9709ced",
+  "run_id": "32592411-f299-4dd7-be55-e06789abfa0e",
+  "audio_model": "faster-whisper-base",
+  "audio_evidence_count": 3,
+  "timestamped_sources": [
+    "19908a6f-8d30-4cc3-bd48-dae3f0c98155.wav#t=0.00,3.22",
+    "19908a6f-8d30-4cc3-bd48-dae3f0c98155.wav#t=3.92,8.02",
+    "19908a6f-8d30-4cc3-bd48-dae3f0c98155.wav#t=8.72,11.88"
+  ],
+  "decision": {
+    "route": "automatic",
+    "states": [],
+    "clauses": [
+      "C-01",
+      "C-05"
+    ],
+    "claim_id": "CLM-AUDIO-e618ba7590",
+    "decision": "covered",
+    "citations": [
+      "ev-form-declaration",
+      "ev-policy-facts",
+      "ev-checks-common",
+      "ev-doc-1-p1-amount-0",
+      "ev-contract-c-01",
+      "ev-contract-c-05"
+    ],
+    "confidence": 1.0,
+    "fraud_risk": "low",
+    "explanation": "Collision garantie, preuves documentaires cohérentes. Devis 1850.00 EUR − franchise 300 EUR = 1550.00 EUR.",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "fraud_available": true,
+    "confidence_method": "minimum des transcriptions utilisées ; non calibré",
+    "needs_human_review": false,
+    "eligible_amount_eur": 1550.0
+  },
+  "duration_seconds": 18.853,
+  "client_pdf_valid": true,
+  "limitation": "One synthetic French audio + text estimate; not a real speaker accuracy benchmark."
+}

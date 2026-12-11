@@ -1,0 +1,82 @@
+{
+  "status": "actual_multimodal_workflow_verified",
+  "claim_id": "CLM-COMPLETE-afc9404d90",
+  "run_id": "2d9feaa1-8471-40d7-8777-af6b4d18e55b",
+  "job_id": "330fab1c-efae-4be0-8a53-11ef3b60e6ce",
+  "revision": 1,
+  "review_id": "226bfd33-b330-4748-abcf-9c0250a5be47",
+  "seconds": 18.302,
+  "piece_count": 3,
+  "evidence_kinds": {
+    "checks": 1,
+    "clause": 5,
+    "declaration": 1,
+    "estimate": 1,
+    "image_quality": 1,
+    "policy": 1,
+    "transcript": 3,
+    "vision_observation": 1,
+    "yolo_detection": 1
+  },
+  "gemini_successful_observations": 1,
+  "retrieval": "bm25+multilingual-e5-small/rrf",
+  "decision": {
+    "route": "automatic",
+    "states": [],
+    "clauses": [
+      "C-01",
+      "C-05"
+    ],
+    "claim_id": "CLM-COMPLETE-afc9404d90",
+    "decision": "covered",
+    "citations": [
+      "ev-form-declaration",
+      "ev-policy-facts",
+      "ev-checks-common",
+      "ev-doc-1-p1-amount-0",
+      "ev-contract-c-01",
+      "ev-contract-c-05"
+    ],
+    "confidence": 0.9780933260917664,
+    "fraud_risk": "low",
+    "explanation": "Collision garantie, preuves documentaires cohérentes. Devis 1850.00 EUR − franchise 300 EUR = 1550.00 EUR.",
+    "fraud_score": 0.0,
+    "fraud_signals": [],
+    "fraud_available": true,
+    "confidence_method": "minimum des transcriptions utilisées ; non calibré",
+    "needs_human_review": false,
+    "eligible_amount_eur": 1550.0
+  },
+  "models": [
+    "pydantic/rules",
+    "PaddleOCR+rules",
+    "faster-whisper-base",
+    "quality/local+gemini-3.5-flash-lite+vehide-yolo11n-pilot-v1"
+  ],
+  "errors": [],
+  "events": [
+    "claim.received",
+    "analysis.queued",
+    "analysis.started",
+    "validation.started",
+    "validation.completed",
+    "agent.started",
+    "agent.completed",
+    "agent.started",
+    "agent.started",
+    "agent.completed",
+    "agent.started",
+    "agent.completed",
+    "agent.completed",
+    "contract.started",
+    "contract.completed",
+    "consistency.started",
+    "consistency.completed",
+    "arbitration.started",
+    "arbitration.completed",
+    "analysis.completed",
+    "decision.approved"
+  ],
+  "pdf_checked": true,
+  "limitation": "One synthetic integration journey. Vehicle SVGs do not evaluate real photo accuracy. No production readiness claim."
+}

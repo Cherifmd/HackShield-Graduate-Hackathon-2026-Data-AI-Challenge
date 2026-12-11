@@ -1,0 +1,74 @@
+{
+  "status": "actual_local_int8_model_verified",
+  "model": "multilingual-e5-small-int8-onnx",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "queries": [
+    {
+      "query": "Les dommages à ma voiture lors d’un choc sont-ils garantis ?",
+      "expected_first": "C-01",
+      "ranking": [
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05"
+      ],
+      "duration_ms": 2356.736
+    },
+    {
+      "query": "Une panne du moteur sans accident est-elle exclue ?",
+      "expected_first": "C-02",
+      "ranking": [
+        "C-02",
+        "C-01",
+        "C-05",
+        "C-03",
+        "C-04"
+      ],
+      "duration_ms": 115.975
+    },
+    {
+      "query": "Quelles preuves raisonnables faut-il joindre au dossier ?",
+      "expected_first": "C-03",
+      "ranking": [
+        "C-03",
+        "C-01",
+        "C-04",
+        "C-02",
+        "C-05"
+      ],
+      "duration_ms": 81.405
+    },
+    {
+      "query": "Que faire si les justificatifs contredisent la déclaration ?",
+      "expected_first": "C-04",
+      "ranking": [
+        "C-04",
+        "C-03",
+        "C-01",
+        "C-02",
+        "C-05"
+      ],
+      "duration_ms": 50.119
+    },
+    {
+      "query": "Comment soustraire la franchise au montant de réparation ?",
+      "expected_first": "C-05",
+      "ranking": [
+        "C-01",
+        "C-05",
+        "C-02",
+        "C-04",
+        "C-03"
+      ],
+      "duration_ms": 54.85
+    }
+  ],
+  "top1_agreement": 0.8,
+  "dimension": 384,
+  "limitations": [
+    "Five short synthetic queries with author-assigned relevance, no independent retrieval benchmark",
+    "All five clauses are retained for rule checks, independently of ranking",
+    "Quantized ONNX export may differ from float32; pgvector persistence not used"
+  ]
+}

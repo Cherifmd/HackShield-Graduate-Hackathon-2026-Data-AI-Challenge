@@ -8,6 +8,11 @@ RUN pip install --no-cache-dir -r /tmp/requirements.lock
 COPY backend/requirements-vision.txt /tmp/requirements-vision.txt
 COPY backend/requirements-vision.lock /tmp/requirements-vision.lock
 RUN if [ "$INSTALL_VISION" = "true" ]; then apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir -r /tmp/requirements-vision.lock; fi
+ARG INSTALL_AUDIO=false
+COPY backend/requirements-audio.lock /tmp/requirements-audio.lock
+RUN if [ "$INSTALL_AUDIO" = "true" ]; then pip install --no-cache-dir -r /tmp/requirements-audio.lock; fi
+ARG INSTALL_OCR_CLIENT=false
+RUN if [ "$INSTALL_OCR_CLIENT" = "true" ]; then pip install --no-cache-dir pypdfium2==5.15.2; fi
 COPY backend backend
 COPY config config
 COPY contracts contracts

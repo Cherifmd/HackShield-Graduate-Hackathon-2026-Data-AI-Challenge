@@ -1,0 +1,21 @@
+{
+  "status": "clean_docker_reproduction_verified",
+  "profile": "HACKATHON_AXA",
+  "copy_contains_env": false,
+  "copy_contains_weights": false,
+  "python_tests": {
+    "passed": 48,
+    "failed": 0
+  },
+  "public_cases": {
+    "correct": 4,
+    "n": 4
+  },
+  "heldout_cases": {
+    "correct": 4,
+    "n": 4
+  },
+  "optional_models_loaded": false,
+  "volumes_preserved": true,
+  "azure_deployment": false
+}
