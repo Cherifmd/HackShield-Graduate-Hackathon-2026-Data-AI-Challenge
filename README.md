@@ -34,7 +34,9 @@ Ouvrir ce fichier localement pour se connecter, puis sélectionner un exemple et
 
 `scripts/start_demo.ps1` lance cette version sans modèles privés et récupère le fichier d'accès. `scripts/start_demo.ps1 -Full -Mode hybrid` lance la configuration multimodale lorsque les modèles décrits plus bas ont été préparés.
 
-Web et API sont liés au loopback ; PostgreSQL reste interne. Pièces brutes et base utilisent des volumes distincts. `docker compose stop` préserve les volumes. Aucun workflow de déploiement et aucune commande Azure.
+Web et API sont liés au loopback ; PostgreSQL reste interne. Pièces brutes et base utilisent des volumes distincts. `docker compose stop` préserve les volumes. Aucun workflow de déploiement Azure.
+
+Le [guide de déploiement Azure](docs/GUIDE_DEPLOIEMENT_AZURE_50_EUR.md) prépare une démonstration avec un budget total maximal de **50 EUR** et un arrêt au **30 décembre 2026**. Il décrit les opérations manuelles ; aucune ressource ni programmation d’arrêt n’a encore été créée.
 
 ## Tests et mesures
 
