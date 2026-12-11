@@ -13,6 +13,14 @@
 - [ ] presentation de 5 a 8 minutes ;
 - [x] aucune donnee personnelle ni secret dans les nouveaux fichiers publics contrôlés.
 
+## Accès à la démonstration en ligne
+
+- **Application :** https://vericlaim-web-cellunova.onrender.com
+- **Compte gestionnaire :** les accès de démonstration peuvent être communiqués au jury par canal privé.
+- **Compte client :** vous pouvez créer votre propre compte client depuis l'application.
+
+L'hébergement gratuit peut nécessiter un délai de réveil après une période d'inactivité. Utilisez uniquement des données fictives pour la démonstration.
+
 ## Livraison CELLUNOVA
 
 - [x] Fork Cherifmd contrôlé, branche locale `BRANCH_CELLUNOVA` depuis `origin/main`.
