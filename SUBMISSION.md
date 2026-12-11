@@ -10,7 +10,7 @@
 - [x] cas d'erreur ou de revue humaine ;
 - [x] evaluation avec protocole et chiffres ;
 - [x] limites, cout, latence et risques ;
-- [ ] presentation de 5 a 8 minutes ;
+- [x] présentation PDF soumise ; aucune vidéo soumise ;
 - [x] aucune donnee personnelle ni secret dans les nouveaux fichiers publics contrôlés.
 
 ## Accès à la démonstration en ligne
