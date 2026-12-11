@@ -1,0 +1,18 @@
+{
+  "status": "verified",
+  "code_commit": "08fef7d4d7f984dbaacf8e0905a5c5ed89744efc",
+  "run_id": 48834454788,
+  "url": "https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48834454788",
+  "conclusion": "success",
+  "completed_at": "2026-12-11T17:19:54Z",
+  "python_tests_runner": 52,
+  "python_tests_docker": 52,
+  "browser_journeys": 3,
+  "public_cases": "4/4",
+  "heldout_cases": "4/4",
+  "frontend_build": "passed",
+  "docker_health": "passed",
+  "interface_styles_changed": false,
+  "professional_letter": "results/example-letter.pdf",
+  "decision_rules_changed": false
+}

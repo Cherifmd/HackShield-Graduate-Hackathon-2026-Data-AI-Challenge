@@ -1,6 +1,6 @@
 # VeriClaim · CELLUNOVA
 
-[CI réussie : 48 tests sur runner, 48 dans Docker, évaluation 4/4 + 4/4, build et trois parcours navigateur](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48701675011) — commit de code vérifié `20d153f`. L'extension du 11 décembre ajoute le parcours client, les validations, l'audio local, l'OCR et la recherche dense ; ses contrôles de modèles réels sont détaillés dans le journal.
+[CI réussie : 52 tests sur runner, 52 dans Docker, évaluation 4/4 + 4/4, build et trois parcours navigateur](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48834454788) — commit de code vérifié `08fef7d`. Le parcours client, les validations, les modèles locaux et la présentation métier sont vérifiés ; les contrôles de modèles réels sont détaillés dans le journal.
 
 Prototype de traitement traçable de **sinistres automobiles fictifs**, profil exclusif `HACKATHON_AXA`. Formulaire et devis deviennent des preuves ; le contrat est vérifié ; un arbitre isolé propose une décision ou une revue ; un projet de lettre PDF est généré.
 
