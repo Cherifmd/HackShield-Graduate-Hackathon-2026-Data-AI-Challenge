@@ -4,6 +4,8 @@
 
 Prototype de traitement traçable de **sinistres automobiles fictifs**, profil exclusif `HACKATHON_AXA`. Formulaire et devis deviennent des preuves ; le contrat est vérifié ; un arbitre isolé propose une décision ou une revue ; un projet de lettre PDF est généré.
 
+**Équipe CELLUNOVA : CHERIF MADANI et FAYCAL NABIL.** [Présentation PDF](VISUELS_ARCHITECTURE_ET_PARCOURS.pdf) · [Rapport technique](docs/VeriClaim_CELLUNOVA_rapport_public.pdf).
+
 **Branche publiée et vérifiée : `BRANCH_CELLUNOVA`** dans le [fork Cherifmd](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_CELLUNOVA). Aucun push central, PR centrale ni fusion dans main. L'e-mail AXA du 9 décembre prime sur COLLABORATION.md. Livraison préparée avant le **11 décembre 2026 à 00 h, Africa/Casablanca**, interprétation conservatrice de « December 11th at midnight ».
 
 ## Lancer la démonstration
@@ -169,6 +171,6 @@ SQLite utilise `.runtime` hors Compose. Les tests Windows choisissent un nouveau
 - Dossier incomplet : réception acceptée, demande de pièces raisonnables ; ni CIN ni audio systématiques.
 - Une nouvelle analyse ajoute une version ; une correction n'écrase pas l'initial.
 
-Le [README original du kit](docs/README-kit-original.md) est conservé ; les autres documents et données d'origine sont inchangés. Le rapport public exclut les coordonnées. La version organisateurs attend les noms/e-mails et un canal privé ; répétition orale de six minutes à faire par l'équipe.
+Le [README original du kit](docs/README-kit-original.md) est conservé ; les autres documents et données d'origine sont inchangés. Le rapport public présente les noms des deux membres avec leur autorisation ; les e-mails et accès restent privés. La version organisateurs attend les e-mails et un canal privé ; répétition orale de six minutes à faire par l'équipe.
 
-**Arrêt avant Azure : aucune ressource cloud créée.**
+**Hébergement cible sur VPS : configuration et recette distante gérées séparément. Aucun déploiement effectué par cette procédure.**

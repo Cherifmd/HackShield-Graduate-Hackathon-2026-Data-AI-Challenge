@@ -19,10 +19,12 @@
 - [x] Pipeline réel sur quatre dossiers publics et sample-claim ; variantes séparées.
 - [x] Démarrage Docker et reproduction sans clé ni poids privés.
 - [x] Tests navigateur desktop/mobile et contrôle de la lettre PDF.
-- [x] [Rapport PDF public](docs/VeriClaim_CELLUNOVA_rapport_public.pdf) régénéré et contrôlé (6 pages, textes extractibles), avec extension du 11 décembre.
+- [x] [Rapport PDF public](docs/VeriClaim_CELLUNOVA_rapport_public.pdf) régénéré et contrôlé (7 pages, textes extractibles), avec CHERIF MADANI, FAYCAL NABIL, équipe CELLUNOVA, et schéma de l’analyse visuelle.
 - [x] [Script de démonstration de six minutes](docs/demo-6-minutes.md) préparé.
+- [x] [Présentation PDF](VISUELS_ARCHITECTURE_ET_PARCOURS.pdf), neuf pages, fournie et autorisée à la publication par Cherif.
 - [ ] Répétition orale chronométrée par l'équipe.
-- [ ] Version organisateurs avec noms/e-mails et canal privé confirmés ; générateur prêt dans `scripts/build_private_report.py`.
+- [x] Noms des membres autorisés dans le rapport public : CHERIF MADANI et FAYCAL NABIL, équipe CELLUNOVA.
+- [ ] Version organisateurs avec e-mails et canal privé confirmés ; générateur prêt dans `scripts/build_private_report.py`.
 - [x] Autorisation explicite de publication reçue de Cherif.
 - [x] Commit et push sur la branche du fork ; SHA local et distant comparés et identiques.
 - [x] [CI GitHub réussie](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48662668144) sur `1836cf9` : 33 tests Python sur runner, 33 dans Docker, évaluation 4/4 + 4/4, build frontend et 3 parcours navigateur.

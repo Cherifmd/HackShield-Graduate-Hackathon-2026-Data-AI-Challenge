@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="1556" viewBox="0 0 948 1556">
+<title>Architecture de l’analyse visuelle — CELLUNOVA</title>
+<desc>Retranscription vectorielle du schéma fourni par CHERIF MADANI : contrôle qualité, YOLO et Gemini, observations distinctes, EvidenceStore, cohérence et décision ou revue humaine.</desc>
+<rect width="948" height="1556" fill="#000000"/>
+<polyline points="300,136 300,200" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="293.56,192.35 300.00,200.00 306.44,192.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="242,336 242,400" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="235.56,392.35 242.00,400.00 248.44,392.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="358,336 358,360 374,376 728,376 744,392 744,404" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="737.56,396.35 744.00,404.00 750.44,396.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="242,536 242,600" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="235.56,592.35 242.00,600.00 248.44,592.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="744,536 744,600" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="737.56,592.35 744.00,600.00 750.44,592.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="242,736 242,800" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="235.56,792.35 242.00,800.00 248.44,792.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="744,736 744,760 728,776 416,776 400,792 400,804" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="393.56,796.35 400.00,804.00 406.44,796.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="322,936 322,1000" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="315.56,992.35 322.00,1000.00 328.44,992.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="322,1136 322,1200" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="315.56,1192.35 322.00,1200.00 328.44,1192.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<polyline points="322,1336 322,1400" fill="none" stroke="#aaaaaa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="315.56,1392.35 322.00,1400.00 328.44,1392.35" fill="none" stroke="#aaaaaa" stroke-width="2"/>
+<rect x="112" y="16" width="375" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="299.5" y="76.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">Photo du véhicule</text>
+<rect x="125" y="216" width="350" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="300.0" y="276.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">Contrôle qualité</text>
+<rect x="49" y="416" width="385" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="241.5" y="476.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">YOLO personnalisé</text>
+<rect x="584" y="416" width="320" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="744.0" y="476.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">Gemini Vision</text>
+<rect x="16" y="616" width="451" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="241.5" y="676.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">Détection et localisation</text>
+<rect x="548" y="616" width="392" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="744.0" y="676.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">Description visuelle</text>
+<rect x="82" y="816" width="480" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="322.0" y="876.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">Comparaison des résultats</text>
+<rect x="160" y="1016" width="324" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="322.0" y="1076.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">EvidenceStore</text>
+<rect x="104" y="1216" width="436" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="322.0" y="1276.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">Auditeur de cohérence</text>
+<rect x="76" y="1416" width="491" height="120" rx="32" fill="#062a49" stroke="#234451" stroke-width="2"/>
+<text x="321.5" y="1476.0" text-anchor="middle" dominant-baseline="central" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#9bcbf8">Décision ou revue humaine</text>
+</svg>
