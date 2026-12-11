@@ -97,7 +97,7 @@ def test_client_complement_revision_approval_pdf_and_ownership(tmp_path,monkeypa
         pdf=client.get('/claims/CLIENT-001/letter')
         assert pdf.status_code==200 and pdf.content.startswith(b'%PDF-')
         text=''.join(page.extract_text() for page in PdfReader(io.BytesIO(pdf.content)).pages)
-        assert '1550.00 EUR' in text and 'Révision 2' in text and review_id in text
+        assert '1 550,00 EUR' in text and 'Révision 2' in text and review_id in text
         assert 'doit être validé' not in text
         assert client.post('/claims/CLIENT-001/jobs').status_code==409
         assert '1 850 EUR' in client.get('/claims/CLIENT-001/sources/piece-0').text

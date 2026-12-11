@@ -1,7 +1,16 @@
-PROJET — DONNÉES FICTIVES — AUCUN ENVOI
-VeriClaim / CELLUNOVA — {{ decision.claim_id }}
-Votre dossier nécessite une vérification spécialisée de certaines informations contradictoires.
-{{ decision.explanation }}
-Aucune conclusion de fraude n'est établie. Aucun montant de règlement n'est arrêté.
-Clauses : {{ decision.clauses | join(', ') }}.
-Preuves : {{ decision.citations | join(', ') }}.
+Madame, Monsieur,
+
+Dans le cadre de l’instruction de votre déclaration, certaines informations doivent être rapprochées des justificatifs transmis. Votre dossier fait donc l’objet d’un examen complémentaire par le service compétent.
+
+Cette étape vise à préciser les éléments utiles à l’application des garanties de votre contrat, en référence aux clauses {{ decision.clauses | join(' et ') }}. Elle ne préjuge pas de l’issue de l’examen de votre sinistre.
+
+Votre gestionnaire vous précisera, si nécessaire, les informations ou justificatifs complémentaires attendus. Aucun montant de règlement n’est arrêté à ce stade.
+
+Vous pouvez consulter l’avancement de votre dossier et transmettre les compléments demandés depuis votre espace client.
+
+Nous vous remercions de votre collaboration.
+
+Nous vous prions d’agréer, Madame, Monsieur, l’expression de nos salutations distinguées.
+
+Le service Gestion des sinistres
+VeriClaim

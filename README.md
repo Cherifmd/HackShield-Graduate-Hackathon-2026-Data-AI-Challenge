@@ -21,6 +21,8 @@ Invoke-RestMethod http://localhost:8000/health
 
 Ouvrir **http://localhost:3000**. Créer un compte client fictif pour déposer et suivre ses propres dossiers. La police est sélectionnée dans le registre ; elle ne dépend pas du type d'accident déclaré. Un dossier incomplet est accepté.
 
+La présentation utilise un vocabulaire métier, sans noms de modèles dans le parcours courant. Les informations techniques restent accessibles dans les détails et les relevés d'évaluation. Le [courrier de prise en charge](results/example-letter.pdf) illustre la présentation professionnelle : références, objet, montant après franchise et signature du service ; la mention de démonstration reste discrète en pied de page.
+
 Pour le gestionnaire, récupérer le fichier privé créé au premier démarrage, sans afficher son contenu dans les logs :
 
 ```powershell

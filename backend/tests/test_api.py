@@ -40,7 +40,7 @@ def test_full_roundtrip_and_preserved_correction(client):
     assert pdf.content.startswith(b'%PDF-')
     from pypdf import PdfReader
     text=''.join(p.extract_text() for p in PdfReader(io.BytesIO(pdf.content)).pages)
-    assert '1550.00 EUR' in text
+    assert '1 550,00 EUR' in text
     assert client.post('/claims/CLM-SYN-001/corrections',json={'note':'Vérification humaine complémentaire','proposed_decision':'undetermined'}).status_code==200
     assert client.get('/claims/CLM-SYN-001/result').json()['decision']==initial['decision']
     detail=client.get('/claims/CLM-SYN-001').json()

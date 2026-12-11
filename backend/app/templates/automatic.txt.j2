@@ -1,8 +1,30 @@
-PROJET — DONNÉES FICTIVES — AUCUN ENVOI
-VeriClaim / CELLUNOVA — {{ decision.claim_id }}
-Décision proposée : {{ decision.decision }}.
-{{ decision.explanation }}
-{% if decision.eligible_amount_eur is not none %}Montant éligible : {{ amount }} EUR.{% endif %}
-Clauses : {{ decision.clauses | join(', ') }}.
-Preuves : {{ decision.citations | join(', ') }}.
-Ce projet est destiné à la démonstration et doit être validé par un gestionnaire.
+Madame, Monsieur,
+
+{% if decision.decision == 'covered' %}
+{% if approved %}
+Après examen de votre déclaration, des justificatifs transmis et des garanties de votre contrat, nous vous confirmons la prise en charge de votre sinistre au titre de la garantie dommages collision.
+{% else %}
+L’examen de votre déclaration, des justificatifs transmis et des garanties de votre contrat conduit à une proposition de prise en charge au titre de la garantie dommages collision. Cette proposition reste soumise à la validation de votre gestionnaire.
+{% endif %}
+
+Montant {% if approved %}retenu{% else %}proposé{% endif %} après application de la franchise : {{ amount }} EUR.
+
+Ce montant est établi à partir du devis retenu et de la franchise prévue au contrat. Les références contractuelles applicables sont les clauses {{ decision.clauses | join(' et ') }}.
+{% else %}
+Après examen des éléments transmis, l’événement déclaré correspond à une panne mécanique sans collision assurée. Cette situation relève de l’exclusion prévue par la clause {{ decision.clauses | join(' et ') }} de votre contrat.
+
+{% if approved %}
+En conséquence, nous vous informons que ce sinistre ne bénéficie pas d’une prise en charge au titre de la garantie dommages collision.
+{% else %}
+En conséquence, une non-prise en charge est proposée au titre de la garantie dommages collision, sous réserve de validation par votre gestionnaire.
+{% endif %}
+
+Si vous disposez d’un élément complémentaire susceptible de modifier cette appréciation, nous vous invitons à le transmettre à votre gestionnaire pour un nouvel examen.
+{% endif %}
+
+Votre gestionnaire reste à votre disposition pour toute précision concernant le suivi de votre dossier.
+
+Nous vous prions d’agréer, Madame, Monsieur, l’expression de nos salutations distinguées.
+
+Le service Gestion des sinistres
+VeriClaim

@@ -183,3 +183,12 @@ Profil unique : `HACKATHON_AXA`. Aucun déploiement Azure autorisé.
 - [CI 48701675011](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/runs/48701675011) terminée avec succès sur ce SHA : **48 tests sur le runner et 48 dans Docker**, évaluation 4/4 + 4/4, build frontend, santé Docker et **3 parcours navigateur**. Résultats confirmés dans les logs du job 149702544686.
 - Les contrôles réels des modèles facultatifs ont été réalisés localement ; la CI propre ne télécharge aucun de ces poids et n'utilise aucun secret fournisseur.
 - Dernière modification après CI limitée à la documentation et au relevé de vérification. La démonstration locale reste active avec Gemini, le même pilote YOLO, Whisper, PaddleOCR privé et E5. Azure reste exclu.
+
+### Présentation commerciale et courriers — demande de Cherif
+
+- Libellés orientés métier : contrat d'assurance, référence du dossier, examen des pièces et suivi de gestion. Mentions répétées « fictif », noms de modèles et détails d'implémentation retirés du parcours courant ; traçabilité et mesures conservées dans les données et les détails. Mention de démonstration discrète et consentement explicite au prestataire externe conservés.
+- Aucun changement des feuilles de style, de la palette, de la mise en page de l'interface ou des règles de décision. Traduction des statuts et catégories pour la lecture métier ; les valeurs et détections ne sont pas modifiées.
+- Courriers remis en forme : en-tête VeriClaim, références, date, objet, formule d'appel, paragraphes adaptés à la prise en charge, à l'exclusion et aux examens complémentaires, signature du service et pied de page discret. Format monétaire français ; citations et montant contrôlés avant génération. Le statut de projet reste distinct d'une validation.
+- Lettre réellement validée du dossier multimodal régénérée via l'API, inspectée visuellement, une page : `results/example-letter.pdf` ; copie locale dans `.runtime/demo-client/lettre-validee.pdf`.
+- Contrôles Windows : 52 tests Python réussis, dont quatre cas de courrier ; construction TypeScript réussie. Parcours navigateur de la nouvelle présentation en cours de vérification à ce point du journal.
+- Parcours navigateur terminés : 3/3 réussis (dossier normal et revues, complément client mobile jusqu'au PDF, mesures et suivi). Captures mises à jour et inspectables. Aucun secret ni poids privé dans les fichiers candidats ; feuilles de style inchangées.

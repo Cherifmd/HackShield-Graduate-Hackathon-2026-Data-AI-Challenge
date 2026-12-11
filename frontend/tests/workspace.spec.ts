@@ -39,16 +39,16 @@ test('dossier normal, preuves, lettre et revues',async({page})=>{
 test('client mobile, complément, réanalyse, validation et PDF',async({page,browser})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
-  await page.getByRole('button',{name:'Créer un compte client fictif'}).click();
+  await page.getByRole('button',{name:'Créer un compte client'}).click();
   await page.getByLabel('Identifiant',{exact:true}).fill('client-'+Date.now());
   await page.getByLabel('Mot de passe',{exact:true}).fill('synthetic-test-password');
   await page.getByRole('button',{name:'Créer mon espace client',exact:true}).click();
   await page.getByRole('button',{name:'Déposer un dossier'}).first().click();
   const id='CLM-E2E-'+Date.now();
-  await page.getByLabel('Identifiant fictif').fill(id);
+  await page.getByLabel('Référence du dossier').fill(id);
   await page.getByLabel('Description de l’événement').fill('Collision en stationnement.');
   await page.getByLabel('Je confirme').check();
-  await page.getByRole('button',{name:'Recevoir le dossier'}).click();
+  await page.getByRole('button',{name:'Enregistrer le dossier'}).click();
   await expect(page.getByRole('status')).toContainText('Dossier reçu');
   await page.getByRole('button',{name:'Analyser le dossier'}).click();
   await expect(page.locator('.workflow-banner')).toContainText('Revue gestionnaire',{timeout:60000});
@@ -81,7 +81,7 @@ test('client mobile, complément, réanalyse, validation et PDF',async({page,bro
 test('tableaux des mesures et traitements',async({page})=>{
   await managerLogin(page);
   await page.getByRole('button',{name:'Mesures & évaluation'}).click();
-  await expect(page.locator('.metric-cards')).toContainText('Décisions publiques');
+  await expect(page.locator('.metric-cards')).toContainText('Décisions conformes');
   await expect(page.locator('.measure-table tbody tr')).toHaveCount(4);
   await page.screenshot({path:'../results/ui-metrics.png',fullPage:true});
   await page.getByRole('button',{name:'Suivi des traitements'}).click();
