@@ -2,7 +2,7 @@
   "status": "passed",
   "branch": "BRANCH_CELLUNOVA",
   "origin": "https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git",
-  "candidate_files": 185,
+  "candidate_files": 187,
   "private_values_scanned_without_printing": 2,
   "forbidden_artifacts": [],
   "notebook_outputs": "empty",

@@ -20,3 +20,4 @@ results/private
 **/*.log
 **/.ipynb_checkpoints
 models
+**/*.mp4

@@ -10,7 +10,8 @@
 - [x] cas d'erreur ou de revue humaine ;
 - [x] evaluation avec protocole et chiffres ;
 - [x] limites, cout, latence et risques ;
-- [x] présentation PDF soumise ; 
+- [x] présentation PDF soumise ;
+- [x] présentation enregistrée de 6 min 05 s, dans la durée de 5 à 8 minutes ;
 - [x] aucune donnee personnelle ni secret dans les nouveaux fichiers publics contrôlés.
 
 ## Accès à la démonstration en ligne
@@ -30,6 +31,7 @@ L'hébergement gratuit peut nécessiter un délai de réveil après une période
 - [x] [Rapport PDF public](docs/VeriClaim_CELLUNOVA_rapport_public.pdf) régénéré et contrôlé (7 pages, textes extractibles), avec CHERIF MADANI, FAYCAL NABIL, équipe CELLUNOVA, et schéma de l’analyse visuelle.
 - [x] [Script de démonstration de six minutes](docs/demo-6-minutes.md) préparé.
 - [x] [Présentation PDF](VISUELS_ARCHITECTURE_ET_PARCOURS.pdf), neuf pages, fournie et autorisée à la publication par Cherif.
+- [x] [Vidéo de présentation — MP4, 6 min 05 s](docs/videos/VeriClaim_CELLUNOVA_presentation.mp4), enregistrement complet avec audio, version compressée pour publication.
 - [ ] Répétition orale chronométrée par l'équipe.
 - [x] Noms des membres autorisés dans le rapport public : CHERIF MADANI et FAYCAL NABIL, équipe CELLUNOVA.
 - [ ] Version organisateurs avec e-mails et canal privé confirmés ; générateur prêt dans `scripts/build_private_report.py`.
@@ -58,6 +60,10 @@ L'extension comprend des contrôles réels distincts d'OCR, d'audio et d'E5, sur
 - [ ] Import de contrats arbitraires, SSO/organisations et durcissement Internet.
 
 Le consentement distant n'est jamais hérité d'une révision antérieure. Les modèles privés et accès opérateur restent exclus de Git et du contexte Docker.
+
+## Vidéo de présentation
+
+L’équipe **CELLUNOVA — CHERIF MADANI et FAYCAL NABIL** fournit une [vidéo de présentation](docs/videos/VeriClaim_CELLUNOVA_presentation.mp4) de **6 min 05 s**, en complément du PDF. L’enregistrement est publié intégralement, sans coupe, avec sa piste audio conservée. Télécharger le MP4 si le lecteur GitHub ne s’affiche pas.
 
 ## Format de demonstration
 
