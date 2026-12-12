@@ -221,3 +221,9 @@ Profil unique : `HACKATHON_AXA`. Aucun déploiement Azure autorisé.
 - Lien direct ajouté à la checklist de livraison et à une section vidéo de `SUBMISSION.md`, ainsi qu’au README. Durée indiquée : **6 min 05 s**. Les MP4 sont exclus du contexte Docker pour ne pas alourdir les constructions ; les fichiers publiés restent dans Git et les attributs binaires préservent leurs octets.
 - Relevé reproductible : `results/video-publication.json`. SHA-256 de la version publiée : `a34873a80ef9ea918be720c9670c1b14aab3f94abc2e941d09f4ab7ce7d1ed61`. Aucune modification du code applicatif, des modèles ou de l’hébergement.
 - Premier push refusé car la branche distante avait avancé jusqu’à `990b691`. Les quatre commits distants de Cherif sont conservés ; rebase du seul ajout vidéo, avec résolution du conflit de checklist en conservant la présentation PDF soumise et en ajoutant la vidéo. Les mentions d’accès à la démonstration publiées par Cherif restent inchangées ; aucun push forcé.
+
+### Lien de visionnage Google Drive — 12 décembre 2026
+
+- Cherif signale que le visionnage de la vidéo sur GitHub est inaccessible et fournit un lien Google Drive à utiliser à la place. Les trois liens de visionnage du README et de `SUBMISSION.md` pointent désormais vers l’URL fournie, identifiant `1qPOdH9pP-TocPMBc0Dznp8ktwIumafnI`.
+- La mention demandant d’utiliser le lecteur/téléchargement GitHub est remplacée par le lien Drive. Le MP4 déjà versionné et son relevé technique restent conservés ; aucune vidéo ni historique Git supprimés.
+- Validation : URL exacte et absence des anciens liens relatifs dans les deux documents, audit de livraison et vérification de la branche distante avant publication. L’outil web n’a pas pu ouvrir le fichier Drive ; les permissions de partage et la lecture distante ne sont pas déclarées vérifiées.

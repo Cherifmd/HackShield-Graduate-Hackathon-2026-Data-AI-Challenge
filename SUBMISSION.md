@@ -31,7 +31,7 @@ L'hébergement gratuit peut nécessiter un délai de réveil après une période
 - [x] [Rapport PDF public](docs/VeriClaim_CELLUNOVA_rapport_public.pdf) régénéré et contrôlé (7 pages, textes extractibles), avec CHERIF MADANI, FAYCAL NABIL, équipe CELLUNOVA, et schéma de l’analyse visuelle.
 - [x] [Script de démonstration de six minutes](docs/demo-6-minutes.md) préparé.
 - [x] [Présentation PDF](VISUELS_ARCHITECTURE_ET_PARCOURS.pdf), neuf pages, fournie et autorisée à la publication par Cherif.
-- [x] [Vidéo de présentation — MP4, 6 min 05 s](docs/videos/VeriClaim_CELLUNOVA_presentation.mp4), enregistrement complet avec audio, version compressée pour publication.
+- [x] [Vidéo de présentation — Google Drive, 6 min 05 s](https://drive.google.com/file/d/1qPOdH9pP-TocPMBc0Dznp8ktwIumafnI/view?usp=sharing), lien de visionnage fourni par l’équipe.
 - [ ] Répétition orale chronométrée par l'équipe.
 - [x] Noms des membres autorisés dans le rapport public : CHERIF MADANI et FAYCAL NABIL, équipe CELLUNOVA.
 - [ ] Version organisateurs avec e-mails et canal privé confirmés ; générateur prêt dans `scripts/build_private_report.py`.
@@ -63,7 +63,7 @@ Le consentement distant n'est jamais hérité d'une révision antérieure. Les m
 
 ## Vidéo de présentation
 
-L’équipe **CELLUNOVA — CHERIF MADANI et FAYCAL NABIL** fournit une [vidéo de présentation](docs/videos/VeriClaim_CELLUNOVA_presentation.mp4) de **6 min 05 s**, en complément du PDF. L’enregistrement est publié intégralement, sans coupe, avec sa piste audio conservée. Télécharger le MP4 si le lecteur GitHub ne s’affiche pas.
+L’équipe **CELLUNOVA — CHERIF MADANI et FAYCAL NABIL** fournit une [vidéo de présentation sur Google Drive](https://drive.google.com/file/d/1qPOdH9pP-TocPMBc0Dznp8ktwIumafnI/view?usp=sharing) de **6 min 05 s**, en complément du PDF. Utiliser ce lien pour visionner l’enregistrement.
 
 ## Format de demonstration
 

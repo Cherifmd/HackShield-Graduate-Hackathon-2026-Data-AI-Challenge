@@ -4,7 +4,7 @@
 
 Prototype de traitement traçable de **sinistres automobiles fictifs**, profil exclusif `HACKATHON_AXA`. Formulaire et devis deviennent des preuves ; le contrat est vérifié ; un arbitre isolé propose une décision ou une revue ; un projet de lettre PDF est généré.
 
-**Équipe CELLUNOVA : CHERIF MADANI et FAYCAL NABIL.** [Présentation PDF](VISUELS_ARCHITECTURE_ET_PARCOURS.pdf) · [Vidéo de présentation — 6 min 05 s](docs/videos/VeriClaim_CELLUNOVA_presentation.mp4) · [Rapport technique](docs/VeriClaim_CELLUNOVA_rapport_public.pdf).
+**Équipe CELLUNOVA : CHERIF MADANI et FAYCAL NABIL.** [Présentation PDF](VISUELS_ARCHITECTURE_ET_PARCOURS.pdf) · [Vidéo de présentation — Google Drive, 6 min 05 s](https://drive.google.com/file/d/1qPOdH9pP-TocPMBc0Dznp8ktwIumafnI/view?usp=sharing) · [Rapport technique](docs/VeriClaim_CELLUNOVA_rapport_public.pdf).
 
 **Branche publiée et vérifiée : `BRANCH_CELLUNOVA`** dans le [fork Cherifmd](https://github.com/Cherifmd/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_CELLUNOVA). Aucun push central, PR centrale ni fusion dans main. L'e-mail AXA du 9 décembre prime sur COLLABORATION.md. Livraison préparée avant le **11 décembre 2026 à 00 h, Africa/Casablanca**, interprétation conservatrice de « December 11th at midnight ».
 
